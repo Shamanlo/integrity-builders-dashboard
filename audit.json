@@ -1,0 +1,93 @@
+[
+ {
+  "area": "Platform",
+  "finding": "WordPress + Divi child theme with WooCommerce installed (cart and /shop/ pages exist)",
+  "status": "Good",
+  "why": "Store foundation is already in place, so products can go straight in without a rebuild",
+  "fix": "Keep the platform; tidy plugins and speed during the product upload"
+ },
+ {
+  "area": "Online store",
+  "finding": "/shop/ page loads but shows no products and says \"No categories\"",
+  "status": "Fix now",
+  "why": "Customers searching for parts land on an empty store, and Google has nothing to index",
+  "fix": "Upload the 500-600 products with categories, brands, photos and prices"
+ },
+ {
+  "area": "Parts Supply page",
+  "finding": "Shows brand logos (Edstrom, Munters, Chore-Time, Cummins, AP, EPS and others) but no product names or categories",
+  "status": "Fix now",
+  "why": "Searches like \"Chore-Time feeder parts\" or \"Munters fan\" can't find you",
+  "fix": "Link each brand logo to its brand page in the store"
+ },
+ {
+  "area": "Structured data",
+  "finding": "No LocalBusiness, Service or Product schema detected",
+  "status": "Fix now",
+  "why": "Google and AI assistants rely on schema to understand who you are, where you are and what you sell",
+  "fix": "Add LocalBusiness + Service schema now, Product schema with the upload"
+ },
+ {
+  "area": "Page titles",
+  "finding": "Titles are location-based, e.g. \"Livestock Building Construction in New London, IA\"",
+  "status": "Good",
+  "why": "Solid base for local rankings around New London",
+  "fix": "Expand to the towns and states you actually build in"
+ },
+ {
+  "area": "Livestock Buildings page",
+  "finding": "About 850 words covering nurseries, wean-to-finish, gestation, farrowing, remodels, cattle and dairy",
+  "status": "Good",
+  "why": "Your strongest page, but it is one page doing the job of five",
+  "fix": "Split into dedicated pages per building type so each can rank and be quoted by AI"
+ },
+ {
+  "area": "Post-frame Buildings page",
+  "finding": "About 300 words; no mention of machine sheds, shops, shouses or service towns",
+  "status": "Improve",
+  "why": "Too thin to compete with FBi, Greiner and other post-frame builders in SE Iowa",
+  "fix": "Rebuild with building types, sizes, photos, FAQs and a quote form"
+ },
+ {
+  "area": "Service area",
+  "finding": "Site says you build in IA, IL, MO, MN and WI but has no pages for those areas",
+  "status": "Improve",
+  "why": "Out-of-area farmers and integrators don't see you as local to them",
+  "fix": "Add service-area pages for key states and SE Iowa counties"
+ },
+ {
+  "area": "Proof and case studies",
+  "finding": "No project case studies on your own site. Strong testimonials (Washington, IA 3,000-head barn; North English, IA wean-to-finish) live on SwineWeb instead",
+  "status": "Improve",
+  "why": "AI assistants cite proof. Right now that proof points to someone else's site",
+  "fix": "Publish project pages with head count, building type, town and a quote from the farmer"
+ },
+ {
+  "area": "Reviews",
+  "finding": "No star rating or review count on site; \"Leave a review\" goes to an agency review page",
+  "status": "Improve",
+  "why": "Reviews are a top local ranking and AI trust factor",
+  "fix": "Point review requests to your Google Business Profile and show reviews on site"
+ },
+ {
+  "area": "Contact details",
+  "finding": "Two different emails in header vs. body; the footer email link is broken; /FAQ/ vs /faq/ links",
+  "status": "Quick fix",
+  "why": "Small trust leaks and lost leads",
+  "fix": "Fix links and use one customer email sitewide"
+ },
+ {
+  "area": "Content freshness",
+  "finding": "Livestock page last updated Oct 2025; YouTube vlog is active",
+  "status": "Improve",
+  "why": "Fresh content and video help both Google and AI visibility",
+  "fix": "Embed each new vlog in a matching project or blog page"
+ },
+ {
+  "area": "Brand name",
+  "finding": "\"Integrity Builders\" is shared with builders in CA, NE and other Iowa towns",
+  "status": "Watch",
+  "why": "Branded searches can show the wrong company",
+  "fix": "Use \"Integrity Builders & Supply\" + New London, IA consistently everywhere"
+ }
+]

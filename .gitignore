@@ -1,0 +1,6 @@
+raw/
+.env
+.dfs_auth
+node_modules/
+.wrangler/
+__pycache__/

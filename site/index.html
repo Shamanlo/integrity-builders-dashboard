@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Integrity Builders &amp; Supply · Search &amp; AI Visibility Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400..700&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+/* Integrity look: warm paper background, deep field green, harvest gold, barn red for problems. */
+:root {
+  --bg: #f6f3ec; --panel: #ffffff; --panel-2: #fbf9f4; --line: #e5dfd2; --line-2: #d6cdb9;
+  --fg: #1d2a22; --muted: #5e6a61; --dim: #8a928b;
+  --brand: #24553a; --brand-2: #2f6e4b; --brand-soft: #e3eee6; --gold: #c8932b; --gold-soft: #f7ecd5;
+  --ok: #2f8a4f; --warn: #c27a12; --bad: #b5372b; --none: #b8b2a5;
+  --r1: #1f7a3d; --r2: #34974f; --r3: #7cb342; --r4: #d8b21f; --r6: #e08a1e; --r11: #c9432f; --r21: #8d8d8d;
+  --display: "Archivo", "Arial Narrow", Arial, sans-serif; --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.55 var(--body); }
+.wrap { max-width: 1160px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.site-header { position: sticky; top: 0; z-index: 1000; background: rgba(29, 42, 34, .97); color: #fff; }
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-block: 10px; }
+.brand { display: flex; align-items: center; gap: 12px; color: #fff; text-decoration: none; min-width: 0; }
+.mark { width: 40px; height: 40px; border-radius: 10px; background: var(--gold); color: #1d2a22; display: grid; place-items: center; font-size: 18px; flex: none; }
+.brand-text { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+.brand-text strong { font: 800 17px/1.1 var(--display); font-stretch: 110%; letter-spacing: .01em; text-transform: uppercase; }
+.brand-text span { font-size: 12px; color: #c9d3cc; }
+.updated { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: #fff; border: 1px solid rgba(255,255,255,.25); padding: 6px 12px; border-radius: 999px; white-space: nowrap; }
+.updated i { width: 7px; height: 7px; border-radius: 50%; background: #6fd08c; }
+nav.jump { background: var(--panel); border-bottom: 1px solid var(--line); position: sticky; top: 60px; z-index: 999; }
+nav.jump .wrap { display: flex; gap: 4px; overflow-x: auto; padding-block: 6px; }
+nav.jump a { font-size: 13px; font-weight: 600; color: var(--muted); text-decoration: none; padding: 6px 10px; border-radius: 8px; white-space: nowrap; }
+nav.jump a:hover { background: var(--brand-soft); color: var(--brand); }
+@media (max-width: 560px) { .brand-text span { display: none; } .updated { font-size: 11px; padding: 5px 10px; } }
+.hero { padding-block: 48px 30px; background: linear-gradient(180deg, #e9e2d1 0%, var(--bg) 100%); border-bottom: 1px solid var(--line); }
+.hero .wrap { display: flex; flex-direction: column; gap: 14px; }
+.badge { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--brand); width: fit-content; }
+h1 { font: 900 clamp(34px, 6vw, 58px)/1.0 var(--display); font-stretch: 115%; margin: 0; letter-spacing: -.01em; text-transform: uppercase; color: var(--brand); text-wrap: balance; }
+h1 span { color: var(--gold); }
+.lede { max-width: 70ch; font-size: 17px; color: var(--fg); margin: 0; }
+.lede b { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--brand); }
+.meta-row { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 13px; color: var(--muted); }
+.meta-row span { display: inline-flex; align-items: center; gap: 7px; }
+.meta-row i { color: var(--gold); }
+.meta-row b { color: var(--fg); font-weight: 700; }
+main.wrap { padding-block: 28px 64px; display: flex; flex-direction: column; gap: 60px; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 14px; }
+.kpi { background: var(--panel); border: 1px solid var(--line); border-top: 4px solid var(--accent, var(--brand)); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.kpi > i { color: var(--accent, var(--brand)); font-size: 18px; }
+.kpi .big { font: 800 30px/1.1 var(--display); font-variant-numeric: tabular-nums; }
+.kpi .big small { font-size: 15px; font-weight: 600; color: var(--muted); }
+.kpi .lbl { font-size: 13px; color: var(--muted); }
+section { display: flex; flex-direction: column; gap: 18px; scroll-margin-top: 120px; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+.sec-head { display: flex; flex-direction: column; gap: 6px; padding-bottom: 16px; border-bottom: 2px solid var(--line); }
+h2 { font: 800 clamp(24px, 3.2vw, 32px)/1.1 var(--display); font-stretch: 108%; margin: 0; color: var(--brand); }
+h3 { font: 700 16px/1.3 var(--body); margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
+h3 i { color: var(--gold); font-size: 14px; }
+p { margin: 0; max-width: 78ch; }
+.sub { color: var(--muted); font-size: 14px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; min-width: 0; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+.tile { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--brand); border-radius: 12px; padding: 16px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.tile .lbl { font-size: 13px; color: var(--muted); }
+.tile .big { font: 800 30px/1.1 var(--display); font-variant-numeric: tabular-nums; }
+.tile .big small { font-size: 15px; font-weight: 600; color: var(--muted); }
+.tile .note { font-size: 12px; color: var(--dim); }
+.tile.alert { border-left-color: var(--bad); } .tile.alert .big { color: var(--bad); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 12px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 18px; }
+.gcard { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.gcard header { padding: 14px 16px 10px; }
+.gcard header strong { display: block; font: 800 17px/1.2 var(--display); }
+.gcard header span { font-size: 12px; color: var(--dim); }
+.gstats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.gstats div { padding: 9px 12px; border-left: 1px solid var(--line); display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.gstats div:first-child { border-left: 0; }
+.gstats small { font-size: 11px; color: var(--muted); }
+.gstats b { font: 800 20px/1.1 var(--display); font-variant-numeric: tabular-nums; }
+.gmap { height: 340px; background: #e8e4da; }
+.gfoot { padding: 10px 16px 14px; font-size: 12.5px; color: var(--muted); }
+.gfoot b { color: var(--fg); }
+.gm { border-radius: 50%; display: grid; place-items: center; color: #fff; font: 800 12px/1 var(--display); border: 2px solid rgba(255,255,255,.95); box-shadow: 0 1px 4px rgba(0,0,0,.35); }
+.shop { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--brand); color: var(--gold); font-size: 14px; border: 3px solid var(--gold); box-shadow: 0 3px 10px rgba(0,0,0,.35); }
+.leaflet-tooltip.gtip { font: 12px/1.45 var(--body); border-radius: 8px; padding: 8px 10px; color: #1d2a22; }
+.tip { position: absolute; pointer-events: none; background: #fff; border: 1px solid var(--line-2); box-shadow: 0 8px 24px rgba(0,0,0,.12); border-radius: 8px; padding: 8px 10px; font-size: 12px; line-height: 1.4; max-width: 260px; z-index: 5; }
+.chart { position: relative; }
+.chart svg { display: block; width: 100%; height: auto; }
+.chart text { fill: var(--muted); font: 12px var(--body); }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 9px 10px; border-bottom: 2px solid var(--line); white-space: nowrap; }
+td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tbody tr:hover td { background: var(--panel-2); }
+td.n, th.n { text-align: right; }
+td.c, th.c { text-align: center; }
+tr.me td { font-weight: 700; background: var(--brand-soft); }
+.pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.pill.ok { background: #e1f1e5; color: var(--ok); }
+.pill.warn { background: #fbefd9; color: var(--warn); }
+.pill.bad { background: #f8e3e0; color: var(--bad); }
+.pill.mute { background: #eeeae1; color: var(--muted); }
+.dot { display: inline-block; width: 22px; height: 22px; border-radius: 50%; line-height: 22px; text-align: center; font-size: 11px; font-weight: 800; }
+.dot.cited { background: var(--brand); color: #fff; } .dot.named { background: var(--gold); color: #fff; } .dot.no { background: #eeeae1; color: var(--dim); } .dot.na { background: transparent; color: var(--dim); }
+.callout { padding: 16px 18px; background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--bad); border-radius: 12px; color: var(--muted); max-width: none; }
+.callout b { color: var(--fg); font-weight: 700; }
+.callout.info { border-left-color: var(--gold); }
+.callout.good { border-left-color: var(--ok); }
+.empty { color: var(--dim); font-size: 13px; font-style: italic; padding: 6px 0; }
+.audit { display: flex; flex-direction: column; gap: 10px; }
+.aitem { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.aitem strong { display: block; margin-bottom: 2px; }
+.aitem p { font-size: 14px; color: var(--muted); }
+.aitem p.fix { color: var(--fg); margin-top: 4px; }
+@media (max-width: 560px) { .aitem { grid-template-columns: minmax(0, 1fr); gap: 6px; } }
+details { font-size: 13px; color: var(--muted); background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; }
+details summary { cursor: pointer; color: var(--fg); font-weight: 600; }
+details ul { margin: 10px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; max-width: 85ch; }
+footer { color: var(--dim); font-size: 12px; border-top: 1px solid var(--line); padding-top: 18px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+a { color: var(--brand-2); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+@media print { .site-header, nav.jump { position: static; } .gmap { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="https://integritybuildersandsupplyinc.com/" aria-label="Integrity Builders & Supply website">
+      <span class="mark"><i class="fa-solid fa-warehouse"></i></span>
+      <span class="brand-text"><strong>Integrity Builders &amp; Supply</strong><span>Search &amp; AI Visibility Report</span></span>
+    </a>
+    <span class="updated"><i></i>Updated <span id="pulled">—</span></span>
+  </div>
+</header>
+<nav class="jump" aria-label="Sections"><div class="wrap">
+  <a href="#maps">Google Maps</a><a href="#local">Build-out searches</a><a href="#parts">Parts searches</a><a href="#ai">AI search</a><a href="#organic">Website rankings</a><a href="#backlinks">Backlinks</a><a href="#audit">Website fixes</a>
+</div></nav>
+<div class="hero">
+  <div class="wrap">
+    <span class="badge"><i class="fa-solid fa-tractor"></i>Local, e-commerce &amp; AI search</span>
+    <h1>Integrity Builders <span>&amp;</span> Supply<br>Search Dashboard</h1>
+    <p class="lede" id="lede">Loading…</p>
+    <div class="meta-row">
+      <span><i class="fa-solid fa-calendar"></i>Data pulled: <b id="m-pulled">—</b></span>
+      <span><i class="fa-solid fa-location-dot"></i>Shop: <b>New London, IA</b></span>
+      <span><i class="fa-solid fa-globe"></i>Site: <b>integritybuildersandsupplyinc.com</b></span>
+      <span><i class="fa-solid fa-robot"></i>AI engines: <b id="m-engines">—</b></span>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="kpis">
+    <div class="kpi" style="--accent: var(--gold)"><i class="fa-solid fa-star"></i><span class="big" id="k-rating">—</span><span class="lbl" id="k-reviews">Google rating</span></div>
+    <div class="kpi" style="--accent: var(--ok)"><i class="fa-solid fa-map-location-dot"></i><span class="big"><span id="k-t3">—</span><small id="k-t3-of"></small></span><span class="lbl" id="k-t3-lbl">Maps top-3 points</span></div>
+    <div class="kpi" style="--accent: var(--brand)"><i class="fa-solid fa-magnifying-glass"></i><span class="big"><span id="k-p1">—</span><small id="k-p1-of"></small></span><span class="lbl">Build-out searches with the site on page 1</span></div>
+    <div class="kpi" style="--accent: var(--bad)"><i class="fa-solid fa-cart-shopping"></i><span class="big"><span id="k-parts">—</span><small id="k-parts-of"></small></span><span class="lbl">Parts searches with the site on page 1</span></div>
+    <div class="kpi" style="--accent: #7a5cb8"><i class="fa-solid fa-robot"></i><span class="big" id="k-ai">—</span><span class="lbl">AI answers naming Integrity</span></div>
+    <div class="kpi" style="--accent: var(--brand-2)"><i class="fa-solid fa-link"></i><span class="big" id="k-ref">—</span><span class="lbl">Websites linking to you</span></div>
+  </div>
+
+  <section id="maps">
+    <div class="sec-head"><span class="eyebrow"><i class="fa-solid fa-location-dot"></i>Google Maps rankings</span><h2>Who farmers find on Google Maps</h2><p class="sub" id="maps-sub">—</p></div>
+    <div class="legend" aria-label="Rank colors">
+      <span><i style="background: var(--r1)"></i>1</span><span><i style="background: var(--r2)"></i>2</span><span><i style="background: var(--r3)"></i>3</span>
+      <span><i style="background: var(--r4)"></i>4–5</span><span><i style="background: var(--r6)"></i>6–10</span><span><i style="background: var(--r11)"></i>11–20</span>
+      <span><i style="background: var(--r21)"></i>Not in top 20</span><span><i style="background: var(--none)"></i>No listings</span><span><i style="background: var(--brand); border: 2px solid var(--gold)"></i>Your shop</span>
+    </div>
+    <div class="grid-cards" id="grid-cards"></div>
+    <div class="card" id="gbp-card"><h3><i class="fa-brands fa-google"></i>Google Business Profile</h3><div id="gbp"></div></div>
+  </section>
+
+  <section id="local">
+    <div class="sec-head"><span class="eyebrow"><i class="fa-solid fa-warehouse"></i>Build-outs</span><h2>Build-out searches on Google</h2><p class="sub">High-ticket searches for hog, livestock and post-frame buildings, first 20 Google results from the area around the shop. Organic is the website's position; Map pack is your place in the 3-listing map box.</p></div>
+    <div class="card tablewrap"><table><thead><tr><th>Search</th><th class="n">Searches/mo (IA)</th><th class="n">Your website</th><th class="n">Map pack</th><th class="c">AI Overview</th><th>#1 result</th></tr></thead><tbody id="t-local"></tbody></table></div>
+    <div class="card tablewrap"><h3><i class="fa-solid fa-trophy"></i>Sites holding the most top-3 spots across these searches</h3><table><thead><tr><th>Website</th><th class="n">Top-3 spots</th></tr></thead><tbody id="t-topdom"></tbody></table></div>
+  </section>
+
+  <section id="parts">
+    <div class="sec-head"><span class="eyebrow"><i class="fa-solid fa-cart-shopping"></i>E-commerce</span><h2>Parts and product searches</h2><p class="sub">Searches buyers use to find hog barn parts and equipment. Your 500–600 products are the pages that can rank here.</p></div>
+    <div class="card tablewrap"><table><thead><tr><th>Search</th><th class="n">Searches/mo (US)</th><th class="n">Cost per click</th><th class="n">Your website</th><th class="c">Product ads shown</th><th>#1 result</th></tr></thead><tbody id="t-parts"></tbody></table></div>
+    <p class="callout" id="parts-callout"><b>The online store has no products yet.</b> Until the parts catalog is loaded, there is no page on your site that can rank for these searches, so they go to Hog Slat and other suppliers. Each product page with the brand, part number, photos and Product schema is a new way in.</p>
+  </section>
+
+  <section id="ai">
+    <div class="sec-head"><span class="eyebrow"><i class="fa-solid fa-robot"></i>AI search</span><h2>What AI assistants recommend</h2><p class="sub" id="ai-sub">—</p></div>
+    <div class="tiles">
+      <div class="tile"><span class="lbl">AI visibility</span><span class="big" id="a-vis">—</span><span class="note" id="a-vis-note">—</span></div>
+      <div class="tile"><span class="lbl">Questions where you're named</span><span class="big"><span id="a-cov">—</span> <small id="a-cov-of"></small></span><span class="note">By at least one assistant</span></div>
+      <div class="tile"><span class="lbl">Answers linking to your site</span><span class="big" id="a-cit">—</span><span class="note">Your website cited as a source</span></div>
+      <div class="tile alert"><span class="lbl">Most-named competitor</span><span class="big" id="a-riv" style="font-size: 24px;">—</span><span class="note" id="a-riv-note">—</span></div>
+    </div>
+    <div class="two">
+      <div class="card"><h3><i class="fa-solid fa-robot"></i>By assistant: named and linked</h3><div class="chart" id="c-engines"></div>
+        <div class="legend"><span><i style="background: var(--gold)"></i>Named Integrity</span><span><i style="background: var(--brand)"></i>Linked to your site</span></div></div>
+      <div class="card"><h3><i class="fa-solid fa-users"></i>Who the assistants recommend instead</h3><div class="chart" id="c-rivals"></div></div>
+    </div>
+    <div class="card tablewrap"><h3><i class="fa-solid fa-list-check"></i>Question by question</h3>
+      <div class="legend" style="margin-bottom: 8px;"><span><span class="dot cited">✓</span>Named and linked</span><span><span class="dot named">✓</span>Named</span><span><span class="dot no">–</span>Not named</span></div>
+      <table><thead><tr id="ai-head"><th>Question</th><th>Topic</th></tr></thead><tbody id="t-prompts"></tbody></table></div>
+    <div class="card tablewrap"><h3><i class="fa-solid fa-quote-left"></i>Websites the assistants cite most</h3><table><thead><tr><th>Website</th><th class="n">Answers citing it</th></tr></thead><tbody id="t-cited"></tbody></table></div>
+    <p class="callout info"><b>How to move this number.</b> AI assistants repeat what they find on the web: your own building-type and project pages, Google reviews, directory listings, and articles like the SwineWeb testimonials. Publishing project case studies (head count, building type, town, a quote from the farmer) on your own site gives them something to cite.</p>
+  </section>
+
+  <section id="organic">
+    <div class="sec-head"><span class="eyebrow"><i class="fa-solid fa-arrow-trend-up"></i>Website</span><h2>Website rankings and traffic</h2><p class="sub">Estimates from DataForSEO Labs (Google US): keywords the site ranks for and the visits they bring.</p></div>
+    <div class="tiles">
+      <div class="tile"><span class="lbl">Keywords ranked on Google</span><span class="big" id="o-kw">—</span><span class="note">Any position in the top 100</span></div>
+      <div class="tile"><span class="lbl">On page one</span><span class="big" id="o-p1">—</span><span class="note">Positions 1–10</span></div>
+      <div class="tile"><span class="lbl">Estimated visits / month</span><span class="big" id="o-visits">—</span><span class="note" id="o-visits-note">From Google organic</span></div>
+    </div>
+    <div class="two">
+      <div class="card"><h3><i class="fa-solid fa-chart-column"></i>Where the site's keywords rank</h3><div class="chart" id="c-pos"></div></div>
+      <div class="card"><h3><i class="fa-solid fa-chart-line"></i>Estimated visits per month</h3><div class="chart" id="c-traffic"></div></div>
+    </div>
+    <div class="two">
+      <div class="card tablewrap"><h3><i class="fa-solid fa-key"></i>Top keywords</h3><div style="max-height: 420px; overflow-y: auto;"><table><thead><tr><th>Keyword</th><th class="n">Searches/mo</th><th class="n">Position</th><th>Page</th></tr></thead><tbody id="t-kw"></tbody></table></div></div>
+      <div class="card tablewrap"><h3><i class="fa-solid fa-chess"></i>Sites competing for the same keywords</h3><table><thead><tr><th>Website</th><th class="n">Shared keywords</th></tr></thead><tbody id="t-comp"></tbody></table></div>
+    </div>
+  </section>
+
+  <section id="backlinks">
+    <div class="sec-head"><span class="eyebrow"><i class="fa-solid fa-link"></i>Authority</span><h2>Backlinks</h2><p class="sub">Links from other websites tell Google and AI assistants you're a real, trusted builder. Domain rank is DataForSEO's 0–1000 link-strength score.</p></div>
+    <div class="two">
+      <div class="card tablewrap"><h3><i class="fa-solid fa-scale-balanced"></i>Against other ag builders and suppliers</h3><table><thead><tr><th>Website</th><th class="n">Domain rank</th><th class="n">Linking sites</th><th class="n">Backlinks</th></tr></thead><tbody id="t-bench"></tbody></table></div>
+      <div class="card tablewrap"><h3><i class="fa-solid fa-arrow-right-to-bracket"></i>Strongest sites linking to you</h3><div style="max-height: 360px; overflow-y: auto;"><table><thead><tr><th>Website</th><th class="n">Domain rank</th><th class="n">Links</th><th>First seen</th></tr></thead><tbody id="t-ref"></tbody></table></div></div>
+    </div>
+  </section>
+
+  <section id="audit">
+    <div class="sec-head"><span class="eyebrow"><i class="fa-solid fa-screwdriver-wrench"></i>Website review</span><h2>What to fix on the website</h2><p class="sub">From a review of the live pages: home, Livestock Buildings, Post-frame Buildings, Parts Supply and Shop.</p></div>
+    <div class="audit" id="audit-list"></div>
+  </section>
+
+  <details>
+    <summary>How these numbers were collected</summary>
+    <ul>
+      <li>Google Maps grid: DataForSEO Google Maps results from a 7×7 grid of points around the shop, first 20 listings, matched to the Integrity Builders profile.</li>
+      <li>Google searches: DataForSEO Google Organic results (desktop), first 20 results. Search volume and cost per click: Google Ads data from DataForSEO (Iowa for build-out searches, US for parts).</li>
+      <li>AI search: DataForSEO AI Optimization (LLM Responses), asking each assistant the questions above with web search on where the assistant supports it. "Named" means the answer mentions Integrity Builders; "linked" means it cites your website. The brand question is left out of the totals.</li>
+      <li>Keywords, traffic, competitors: DataForSEO Labs, Google US. Backlinks: DataForSEO Backlinks API. Website fixes: manual review.</li>
+      <li>This is a snapshot. Rankings and AI answers change daily and by location; the dashboard refreshes each month to track the trend.</li>
+    </ul>
+  </details>
+  <footer><span>Prepared for Integrity Builders &amp; Supply, Inc. by SBD Marketing.</span><span>Not an official Integrity Builders &amp; Supply page.</span></footer>
+</main>
+
+<script id="data" type="application/json">{"meta":{"pulled":"2026-12-07","name":"Integrity Builders & Supply","domain":"integritybuildersandsupplyinc.com","address":"814 E Adams St, New London, IA 52645","lat":40.927,"lng":-91.3996,"grid":7,"miles":4.0,"maps_kw":["hog building contractor","livestock building contractor","post frame builder","pole barn builder","hog barn parts"],"models":{}},"gbp":{"found":false},"grid":[],"maps_top3":[],"serps":[],"top_domains":[],"positions":[{"position":"1","keywords":0},{"position":"2-3","keywords":0},{"position":"4-10","keywords":0},{"position":"11-20","keywords":0},{"position":"21-50","keywords":0},{"position":"51-100","keywords":0}],"keywords_total":0,"keywords":[],"traffic":[],"competitors":[],"bench":[{"domain":"integritybuildersandsupplyinc.com","rank":null,"backlinks":null,"ref_domains":null,"spam":null},{"domain":"hogslat.com","rank":null,"backlinks":null,"ref_domains":null,"spam":null},{"domain":"fbibuildings.com","rank":null,"backlinks":null,"ref_domains":null,"spam":null},{"domain":"farmerboyag.com","rank":null,"backlinks":null,"ref_domains":null,"spam":null},{"domain":"greinerbuildings.com","rank":null,"backlinks":null,"ref_domains":null,"spam":null}],"refdomains":[],"anchors":[],"ai_summary":{"answers":0,"named":0,"visibility":null,"prompts":14,"prompts_covered":0,"cited":0},"ai_engines":[{"engine":"ChatGPT","key":"chat_gpt","model":null,"answers":0,"named":0,"cited":0},{"engine":"Gemini","key":"gemini","model":null,"answers":0,"named":0,"cited":0},{"engine":"Claude","key":"claude","model":null,"answers":0,"named":0,"cited":0},{"engine":"Perplexity","key":"perplexity","model":null,"answers":0,"named":0,"cited":0}],"ai_prompts":[{"prompt":"Who builds hog confinement buildings in Iowa?","category":"Hog buildings","chat_gpt":null,"gemini":null,"claude":null,"perplexity":null,"named":0,"answers":0},{"prompt":"What are the best hog barn construction companies in Iowa and Illinois?","category":"Hog buildings","chat_gpt":null,"gemini":null,"claude":null,"perplexity":null,"named":0,"answers":0},{"prompt":"I'm a pork producer in southeast Iowa. Who should I call to build a new wean-to-finish barn?","category":"Hog buildings","chat_gpt":null,"gemini":null,"claude":null,"perplexity":null,"named":0,"answers":0},{"prompt":"Who builds sow farms and farrowing barns in the Midwest?","category":"Hog buildings","chat_gpt":null,"gemini":null,"claude":null,"perplexity":null,"named":0,"answers":0},{"prompt":"How much does it cost to build a 2,400-head wean-to-finish hog barn in Iowa, and who builds them?","category":"Hog buildings","chat_gpt":null,"gemini":null,"claude":null,"perplexity":null,"named":0,"answers":0},{"prompt":"Which companies remodel older hog barns in Iowa (curtains, ceilings, feed systems)?","category":"Service and remodels","chat_gpt":null,"gemini":null,"claude":null,"perplexity":null,"named":0,"answers":0},{"prompt":"Who offers 24/7 hog barn repair and ventilation service in southeast Iowa?","category":"Service and remodels","chat_gpt":null,"gemini":null,"claude":null,"perplexity":null,"named":0,"answers":0},{"prompt":"Who builds cattle barns and dairy barns in eastern Iowa?","category":"Cattle and dairy","chat_gpt":null,"gemini":null,"claude":null,"perplexity":null,"named":0,"answers":0},{"prompt":"Best post-frame building contractors near Burlington or Mount Pleasant, Iowa","category":"Post-frame and SIP","chat_gpt":null,"gemini":null,"claude":null,"perplexity":null,"named":0,"answers":0},{"prompt":"Who builds SIP panel buildings or shop houses in Iowa?","category":"Post-frame and SIP","chat_gpt":null,"gemini":null,"claude":null,"perplexity":null,"named":0,"answers":0},{"prompt":"Where can I buy hog barn parts like feeders, fans and curtain winches in Iowa?","category":"Parts","chat_gpt":null,"gemini":null,"claude":null,"perplexity":null,"named":0,"answers":0},{"prompt":"Where can I buy Chore-Time feeder parts near southeast Iowa?","category":"Parts","chat_gpt":null,"gemini":null,"claude":null,"perplexity":null,"named":0,"answers":0},{"prompt":"Where do I get Munters fan replacement parts for a hog barn in Iowa?","category":"Parts","chat_gpt":null,"gemini":null,"claude":null,"perplexity":null,"named":0,"answers":0},{"prompt":"Who sells hog building equipment and parts online with fast shipping in the Midwest?","category":"Parts","chat_gpt":null,"gemini":null,"claude":null,"perplexity":null,"named":0,"answers":0},{"prompt":"Is Integrity Builders & Supply in New London, Iowa a good hog barn builder?","category":"Brand","chat_gpt":null,"gemini":null,"claude":null,"perplexity":null,"named":0,"answers":0}],"ai_rivals":[],"ai_cited":[],"audit":[{"area":"Platform","finding":"WordPress + Divi child theme with WooCommerce installed (cart and /shop/ pages exist)","status":"Good","why":"Store foundation is already in place, so products can go straight in without a rebuild","fix":"Keep the platform; tidy plugins and speed during the product upload"},{"area":"Online store","finding":"/shop/ page loads but shows no products and says \"No categories\"","status":"Fix now","why":"Customers searching for parts land on an empty store, and Google has nothing to index","fix":"Upload the 500-600 products with categories, brands, photos and prices"},{"area":"Parts Supply page","finding":"Shows brand logos (Edstrom, Munters, Chore-Time, Cummins, AP, EPS and others) but no product names or categories","status":"Fix now","why":"Searches like \"Chore-Time feeder parts\" or \"Munters fan\" can't find you","fix":"Link each brand logo to its brand page in the store"},{"area":"Structured data","finding":"No LocalBusiness, Service or Product schema detected","status":"Fix now","why":"Google and AI assistants rely on schema to understand who you are, where you are and what you sell","fix":"Add LocalBusiness + Service schema now, Product schema with the upload"},{"area":"Page titles","finding":"Titles are location-based, e.g. \"Livestock Building Construction in New London, IA\"","status":"Good","why":"Solid base for local rankings around New London","fix":"Expand to the towns and states you actually build in"},{"area":"Livestock Buildings page","finding":"About 850 words covering nurseries, wean-to-finish, gestation, farrowing, remodels, cattle and dairy","status":"Good","why":"Your strongest page, but it is one page doing the job of five","fix":"Split into dedicated pages per building type so each can rank and be quoted by AI"},{"area":"Post-frame Buildings page","finding":"About 300 words; no mention of machine sheds, shops, shouses or service towns","status":"Improve","why":"Too thin to compete with FBi, Greiner and other post-frame builders in SE Iowa","fix":"Rebuild with building types, sizes, photos, FAQs and a quote form"},{"area":"Service area","finding":"Site says you build in IA, IL, MO, MN and WI but has no pages for those areas","status":"Improve","why":"Out-of-area farmers and integrators don't see you as local to them","fix":"Add service-area pages for key states and SE Iowa counties"},{"area":"Proof and case studies","finding":"No project case studies on your own site. Strong testimonials (Washington, IA 3,000-head barn; North English, IA wean-to-finish) live on SwineWeb instead","status":"Improve","why":"AI assistants cite proof. Right now that proof points to someone else's site","fix":"Publish project pages with head count, building type, town and a quote from the farmer"},{"area":"Reviews","finding":"No star rating or review count on site; \"Leave a review\" goes to an agency review page","status":"Improve","why":"Reviews are a top local ranking and AI trust factor","fix":"Point review requests to your Google Business Profile and show reviews on site"},{"area":"Contact details","finding":"Two different emails in header vs. body; the footer email link is broken; /FAQ/ vs /faq/ links","status":"Quick fix","why":"Small trust leaks and lost leads","fix":"Fix links and use one customer email sitewide"},{"area":"Content freshness","finding":"Livestock page last updated Oct 2025; YouTube vlog is active","status":"Improve","why":"Fresh content and video help both Google and AI visibility","fix":"Embed each new vlog in a matching project or blog page"},{"area":"Brand name","finding":"\"Integrity Builders\" is shared with builders in CA, NE and other Iowa towns","status":"Watch","why":"Branded searches can show the wrong company","fix":"Use \"Integrity Builders & Supply\" + New London, IA consistently everywhere"}]}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(function () {
+  const D = JSON.parse(document.getElementById('data').textContent);
+  const fmt = d3.format(','), pct = d3.format('.0%');
+  const $ = (id) => document.getElementById(id);
+  const set = (id, v) => { const el = $(id); if (el) el.textContent = v; };
+  const dateFmt = (s) => s ? d3.utcFormat('%b %-d, %Y')(d3.utcParse('%Y-%m-%d')(s)) : '—';
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const tr = (cells, cls) => { const r = document.createElement('tr'); if (cls) r.className = cls;
+    cells.forEach(([v, a]) => { const td = document.createElement('td'); if (a) td.className = a;
+      if (v instanceof Node) td.appendChild(v); else td.textContent = v == null ? '—' : v; r.appendChild(td); }); return r; };
+  const pill = (t, c) => { const e = document.createElement('span'); e.className = `pill ${c}`; e.textContent = t; return e; };
+  const rankPill = (v) => v == null ? pill('Not top 20', 'bad') : pill(`#${v}`, v <= 3 ? 'ok' : v <= 10 ? 'warn' : 'bad');
+  const fill = (id, rows, cols, emptyMsg) => { const tb = $(id); if (!tb) return;
+    if (!rows || !rows.length) { const r = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = cols; td.className = 'empty'; td.textContent = emptyMsg || 'No data in this pull.'; r.appendChild(td); tb.replaceChildren(r); return; }
+    tb.replaceChildren(...rows); };
+  const meta = D.meta || {};
+  set('pulled', dateFmt(meta.pulled)); set('m-pulled', dateFmt(meta.pulled));
+
+  // ---------- KPIs and lede ----------
+  const gbp = D.gbp || {};
+  if (gbp.found && gbp.rating != null) { set('k-rating', (+gbp.rating).toFixed(1)); set('k-reviews', `${fmt(gbp.reviews || 0)} Google reviews`); }
+  else { set('k-rating', gbp.found ? 'No rating' : 'Not found'); set('k-reviews', 'Google Business Profile'); }
+  const grid = D.grid || [], KWS = meta.maps_kw || [];
+  const ptsPer = grid.length && KWS.length ? Math.round(grid.length / KWS.length) : (meta.grid || 7) ** 2;
+  const sumKw = (k) => { const r = grid.filter((g) => g.keyword === k && g.rank != null).map((g) => +g.rank);
+    return { top3: r.filter((x) => x <= 3).length, found: r.length, avg: r.length ? d3.mean(r) : null }; };
+  const mainKw = KWS[0];
+  set('k-t3', grid.length ? sumKw(mainKw).top3 : '—'); set('k-t3-of', grid.length ? ` / ${ptsPer}` : ''); set('k-t3-lbl', `Maps top-3 points, “${mainKw || ''}”`);
+  const local = (D.serps || []).filter((r) => r.group === 'local'), parts = (D.serps || []).filter((r) => r.group === 'parts');
+  const p1 = (rows) => rows.filter((r) => r.organic_rank != null && r.organic_rank <= 10).length;
+  set('k-p1', local.length ? p1(local) : '—'); set('k-p1-of', local.length ? ` / ${local.length}` : '');
+  set('k-parts', parts.length ? p1(parts) : '—'); set('k-parts-of', parts.length ? ` / ${parts.length}` : '');
+  const ai = D.ai_summary || {};
+  set('k-ai', ai.visibility == null ? '—' : pct(ai.visibility));
+  const me = (D.bench || [])[0] || {};
+  set('k-ref', me.ref_domains == null ? '—' : fmt(me.ref_domains));
+
+  const lede = $('lede'); lede.replaceChildren();
+  const add = (t, b) => { if (b) { const n = document.createElement('b'); n.textContent = t; lede.appendChild(n); } else lede.appendChild(document.createTextNode(t)); };
+  const parts1 = [];
+  if (local.length) { add('Your website is on page one for '); add(`${p1(local)} of ${local.length}`, 1); add(' build-out searches'); }
+  if (parts.length) { add(local.length ? ' and ' : 'Your website is on page one for '); add(`${p1(parts)} of ${parts.length}`, 1); add(' parts searches'); }
+  if (local.length || parts.length) add('. ');
+  if (ai.answers) { add('AI assistants named Integrity in '); add(`${ai.named} of ${ai.answers}`, 1); add(' answers to buyer questions'); 
+    const topR = (D.ai_rivals || [])[0]; if (topR) { add(', while '); add(topR.name, 1); add(` came up in ${topR.answers}`); } add('. '); }
+  if (grid.length) { const s = sumKw(mainKw); add('On Google Maps you are in the top 3 at '); add(`${s.top3} of ${ptsPer}`, 1); add(` points around New London for “${mainKw}”.`); }
+  if (!lede.childNodes.length) add('No data in this pull yet.');
+
+  // ---------- Maps grid ----------
+  set('maps-sub', `Where Integrity shows up in Google Maps from ${ptsPer} points around the shop at ${meta.address || 'New London, IA'}, ${meta.miles || 4} miles apart (about ${Math.round((meta.miles || 4) * ((meta.grid || 7) - 1))} miles across), scanned ${dateFmt(meta.pulled)}. Each number is your ranking from that spot.`);
+  const SHOP = [meta.lat, meta.lng], H = Math.floor((meta.grid || 7) / 2);
+  const rankColor = (r) => r.status === 'no_results' ? 'var(--none)' : r.rank == null ? 'var(--r21)' : r.rank === 1 ? 'var(--r1)' : r.rank === 2 ? 'var(--r2)' : r.rank === 3 ? 'var(--r3)' : r.rank <= 5 ? 'var(--r4)' : r.rank <= 10 ? 'var(--r6)' : 'var(--r11)';
+  const maps = [], cards = $('grid-cards');
+  if (!grid.length) cards.innerHTML = '<p class="empty">No Maps grid data in this pull.</p>';
+  KWS.forEach((k) => {
+    const pts = grid.filter((g) => g.keyword === k); if (!pts.length) return;
+    const ranked = pts.filter((g) => g.rank != null).map((g) => +g.rank);
+    const t3 = ranked.filter((x) => x <= 3).length, t10 = ranked.filter((x) => x > 3 && x <= 10).length, t20 = ranked.filter((x) => x > 10).length;
+    const avg = ranked.length ? d3.mean(ranked).toFixed(1) : '—';
+    const rivals = (D.maps_top3 || []).filter((x) => x.keyword === k).slice(0, 2);
+    const card = document.createElement('article'); card.className = 'gcard';
+    card.innerHTML = `<header><strong></strong><span></span></header>
+      <div class="gstats"><div><small>Avg rank</small><b class="v-avg"></b></div><div><small>Top 3</small><b class="v-t3"></b></div><div><small>Top 4–10</small><b class="v-t10"></b></div><div><small>Top 11–20</small><b class="v-t20"></b></div></div>
+      <div class="gmap" role="img"></div><div class="gfoot"></div>`;
+    card.querySelector('header strong').textContent = k;
+    card.querySelector('header span').textContent = `${dateFmt(meta.pulled)} · ${meta.grid}×${meta.grid} grid, ${meta.miles} miles apart`;
+    card.querySelector('.v-avg').textContent = avg; card.querySelector('.v-t3').textContent = t3;
+    card.querySelector('.v-t10').textContent = t10; card.querySelector('.v-t20').textContent = t20;
+    card.querySelector('.gmap').setAttribute('aria-label', `Map of Google Maps ranks for ${k} at ${pts.length} points around the shop`);
+    const foot = card.querySelector('.gfoot');
+    if (rivals.length) { foot.append('Most top-3 spots: '); rivals.forEach((r, i) => { const b = document.createElement('b'); b.textContent = r.business; foot.append(b, ` (${r.top3_points})`, i < rivals.length - 1 ? ', ' : ''); }); }
+    else foot.textContent = 'No other business took a top-3 spot.';
+    cards.appendChild(card);
+    const m = L.map(card.querySelector('.gmap'), { scrollWheelZoom: false, zoomSnap: 0.25 });
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(m);
+    m.attributionControl.setPrefix(false);
+    const bounds = L.latLngBounds(pts.map((r) => [r.lat, r.lng])).pad(0.06); m.fitBounds(bounds);
+    const layer = L.layerGroup().addTo(m); maps.push({ m, bounds, layer, pts, k });
+    const c = pts.find((r) => r.row === H && r.col === H);
+    const here = c && c.rank != null ? `Rank <b>#${c.rank}</b>` : 'Not in the first 20 listings';
+    L.marker(SHOP, { zIndexOffset: 1000, icon: L.divIcon({ className: '', html: '<div class="shop"><i class="fa-solid fa-warehouse"></i></div>', iconSize: [34, 34], iconAnchor: [17, 17] }) })
+      .bindTooltip(`<b>Integrity Builders &amp; Supply</b><br>${esc(meta.address)}<br>${here} for “${esc(k)}” at the shop`, { className: 'gtip', direction: 'top', offset: [0, -16] }).addTo(m);
+  });
+  function drawHeat() {
+    maps.forEach(({ m, bounds, layer, pts, k }) => {
+      m.invalidateSize(); m.fitBounds(bounds); layer.clearLayers();
+      const s = m.getContainer().clientWidth < 420 ? 20 : 26;
+      pts.forEach((r) => {
+        if (r.row === H && r.col === H) return;
+        const label = r.rank != null ? r.rank : r.status === 'no_results' ? '–' : '20+';
+        const icon = L.divIcon({ className: '', iconSize: [s, s], iconAnchor: [s / 2, s / 2],
+          html: `<div class="gm" style="background:${rankColor(r)};width:${s}px;height:${s}px;font-size:${label === '20+' ? s * 0.38 : s * 0.46}px">${label}</div>` });
+        const what = r.rank != null ? `Rank <b>#${r.rank}</b>` : r.status === 'no_results' ? 'Google returned no listings here' : 'Not in the first 20 listings';
+        const mi = meta.miles || 4;
+        const ns = r.row === H ? '' : `${Math.abs(r.row - H) * mi} mi ${r.row < H ? 'N' : 'S'}`, ew = r.col === H ? '' : `${Math.abs(r.col - H) * mi} mi ${r.col < H ? 'W' : 'E'}`;
+        L.marker([r.lat, r.lng], { icon, keyboard: false })
+          .bindTooltip(`${what} for “${esc(k)}”<br>#1 here: ${esc(r.leader || 'none')}<br><span style="opacity:.7">${[ns, ew].filter(Boolean).join(' · ')} from the shop</span>`, { className: 'gtip', direction: 'top', offset: [0, -12] })
+          .addTo(layer);
+      });
+    });
+  }
+  drawHeat();
+  { const el = $('gbp'); el.replaceChildren();
+    if (!gbp.found) { el.innerHTML = '<p class="callout"><b>We could not find a Google Business Profile for Integrity Builders &amp; Supply in this pull.</b> Check that the profile is verified, uses the exact business name and address, and is set to the right categories.</p>'; }
+    else { const t = document.createElement('table'); t.innerHTML = '<tbody></tbody>';
+      const rows = [['Name', gbp.name], ['Main category', gbp.category], ['Other categories', (gbp.extra_categories || []).join(', ') || 'None'],
+        ['Rating', gbp.rating != null ? `${(+gbp.rating).toFixed(1)} from ${fmt(gbp.reviews || 0)} reviews` : 'No reviews yet'], ['Photos', gbp.photos != null ? fmt(gbp.photos) : '—'],
+        ['Address', gbp.address], ['Claimed', gbp.claimed == null ? '—' : gbp.claimed ? 'Yes' : 'No']];
+      t.tBodies[0].replaceChildren(...rows.map(([a, b]) => tr([[a], [b]]))); el.appendChild(t); } }
+
+  // ---------- Google searches ----------
+  fill('t-local', local.map((r) => tr([[r.keyword], [r.volume == null ? '—' : fmt(r.volume), 'n'], [rankPill(r.organic_rank), 'n'],
+    [!r.local_pack_shown ? pill('No map pack', 'mute') : r.local_pack_rank == null ? pill('Not in pack', 'bad') : rankPill(r.local_pack_rank), 'n'],
+    [r.ai_overview ? 'Shown' : '—', 'c'], [r.top_result || '—']])), 6);
+  fill('t-topdom', (D.top_domains || []).map((r) => tr([[r.domain], [r.top3, 'n']], /integrity/.test(r.domain) ? 'me' : '')), 2);
+  fill('t-parts', parts.map((r) => tr([[r.keyword], [r.volume == null ? '—' : fmt(r.volume), 'n'], [r.cpc == null ? '—' : d3.format('$.2f')(r.cpc), 'n'],
+    [rankPill(r.organic_rank), 'n'], [r.shopping ? 'Yes' : '—', 'c'], [r.top_result || '—']])), 6);
+  if (parts.length && p1(parts) > 0) { const c = $('parts-callout'); c.className = 'callout good'; c.innerHTML = '<b>Parts pages are starting to rank.</b> Keep adding brand, part number, photos and Product schema to every product page.'; }
+
+  // ---------- AI ----------
+  const engines = D.ai_engines || [], prompts = D.ai_prompts || [];
+  set('m-engines', engines.filter((e) => e.answers).map((e) => e.engine).join(', ') || '—');
+  set('ai-sub', `How often ${engines.map((e) => e.engine).join(', ')} name Integrity Builders when asked ${ai.prompts || 0} buyer questions about hog buildings, post-frame, service and parts. Run ${dateFmt(meta.pulled)}, with web search on.`);
+  set('a-vis', ai.visibility == null ? '—' : pct(ai.visibility)); set('a-vis-note', ai.answers ? `Named in ${ai.named} of ${ai.answers} answers` : 'No AI answers in this pull');
+  set('a-cov', ai.prompts_covered ?? '—'); set('a-cov-of', ai.prompts ? `/ ${ai.prompts}` : '');
+  set('a-cit', ai.cited ?? '—');
+  const riv = (D.ai_rivals || [])[0]; set('a-riv', riv ? riv.name : 'None'); set('a-riv-note', riv ? `Named in ${riv.answers} answers` : 'No competitor named often');
+  const head = $('ai-head'); engines.forEach((e) => { const th = document.createElement('th'); th.className = 'c'; th.textContent = e.engine; head.appendChild(th); });
+  const th = document.createElement('th'); th.className = 'n'; th.textContent = 'Named'; head.appendChild(th);
+  const dot = (v) => { const s = document.createElement('span'); s.className = `dot ${v == null ? 'na' : v}`; s.textContent = v === 'cited' || v === 'named' ? '✓' : v === 'no' ? '–' : '·'; s.title = v == null ? 'No answer' : v === 'cited' ? 'Named and linked' : v === 'named' ? 'Named' : 'Not named'; return s; };
+  fill('t-prompts', prompts.map((r) => tr([[r.prompt], [r.category], ...engines.map((e) => [dot(r[e.key]), 'c']), [`${r.named} / ${r.answers}`, 'n']])), 2 + engines.length + 1);
+  fill('t-cited', (D.ai_cited || []).map((r) => tr([[r.domain], [r.answers, 'n']], /integrity/.test(r.domain) ? 'me' : '')), 2);
+
+  function hbars(el, data, keys, colors, label) {
+    el.replaceChildren(); if (!data.length) { el.innerHTML = '<p class="empty">No data in this pull.</p>'; return; }
+    const W = Math.max(280, el.clientWidth), rowH = 30 * keys.length / Math.max(1, keys.length) + (keys.length - 1) * 12, H = data.length * (rowH + 8) + 8, lw = Math.min(150, W * .38);
+    const max = d3.max(data, (d) => d3.max(keys, (k) => d[k])) || 1;
+    const x = d3.scaleLinear().domain([0, max]).range([0, W - lw - 40]);
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('role', 'img').attr('aria-label', label);
+    const tip = d3.select(el).append('div').attr('class', 'tip').style('display', 'none');
+    const g = svg.selectAll('g').data(data).join('g').attr('transform', (d, i) => `translate(0,${i * (rowH + 8) + 4})`);
+    g.append('text').attr('y', rowH / 2).attr('dy', '.35em').text((d) => d.label);
+    keys.forEach((k, j) => {
+      const bh = keys.length > 1 ? 12 : 18, y0 = keys.length > 1 ? j * 14 + (rowH - keys.length * 14) / 2 + 2 : (rowH - bh) / 2;
+      g.append('rect').attr('x', lw).attr('y', y0).attr('height', bh).attr('rx', 3).attr('width', (d) => Math.max(1, x(d[k]))).style('fill', colors[j])
+        .on('mousemove', (ev, d) => { const [mx, my] = d3.pointer(ev, el); tip.style('display', null).style('left', Math.min(mx + 10, W - 200) + 'px').style('top', (my + 12) + 'px').text(d.tip ? d.tip(k) : `${d.label}: ${d[k]}`); })
+        .on('mouseleave', () => tip.style('display', 'none'));
+      g.append('text').attr('x', (d) => lw + x(d[k]) + 5).attr('y', y0 + bh / 2).attr('dy', '.35em').text((d) => d[k]);
+    });
+  }
+  function drawAI() {
+    hbars($('c-engines'), engines.filter((e) => e.answers).map((e) => ({ label: e.engine, named: e.named, cited: e.cited,
+      tip: (k) => k === 'named' ? `${e.engine}: named Integrity in ${e.named} of ${e.answers} answers` : `${e.engine}: linked to your site in ${e.cited} of ${e.answers} answers` })),
+      ['named', 'cited'], ['var(--gold)', 'var(--brand)'], 'Answers naming and linking Integrity, by assistant');
+    const rv = [{ name: 'Integrity Builders', answers: ai.named || 0, me: 1 }, ...(D.ai_rivals || []).slice(0, 7)];
+    hbars($('c-rivals'), rv.map((r) => ({ label: r.name, n: r.answers, tip: () => `${r.name}: named in ${r.answers} of ${ai.answers || 0} answers` })),
+      ['n'], ['var(--bad)'], 'Businesses named in AI answers');
+    d3.select('#c-rivals').selectAll('rect').filter((d, i) => i === 0).style('fill', 'var(--brand)');
+  }
+
+  // ---------- Organic ----------
+  const pos = D.positions || [], kwTotal = D.keywords_total || 0, traffic = D.traffic || [];
+  set('o-kw', fmt(kwTotal)); set('o-p1', fmt(pos.filter((p) => ['1', '2-3', '4-10'].includes(p.position)).reduce((a, p) => a + (+p.keywords || 0), 0)));
+  const lastT = traffic[traffic.length - 1]; set('o-visits', lastT ? fmt(lastT.traffic) : '—');
+  if (traffic.length > 1) set('o-visits-note', `${traffic[0].traffic} in ${d3.utcFormat('%b %Y')(d3.utcParse('%Y-%m')(traffic[0].month))}`);
+  fill('t-kw', (D.keywords || []).map((r) => tr([[r.keyword], [r.volume == null ? '—' : fmt(r.volume), 'n'], [rankPill(r.position), 'n'], [r.page]])), 4, 'DataForSEO has no ranked keywords on file for this site.');
+  fill('t-comp', (D.competitors || []).map((r) => tr([[r.domain], [r.shared_keywords == null ? '—' : fmt(r.shared_keywords), 'n']])), 2);
+  function drawPos() {
+    const el = $('c-pos'); el.replaceChildren(); if (!kwTotal) { el.innerHTML = '<p class="empty">No ranked keywords on file.</p>'; return; }
+    const W = Math.max(280, el.clientWidth), Ht = 220, mb = 24, mt = 18;
+    const x = d3.scaleBand().domain(pos.map((r) => r.position)).range([0, W]).padding(.22);
+    const y = d3.scaleLinear().domain([0, d3.max(pos, (r) => +r.keywords) || 1]).nice().range([Ht - mb, mt]);
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${Ht}`).attr('role', 'img').attr('aria-label', 'Keywords by Google position range');
+    const g = svg.selectAll('g').data(pos).join('g');
+    g.append('rect').attr('x', (r) => x(r.position)).attr('y', (r) => y(+r.keywords)).attr('width', x.bandwidth()).attr('height', (r) => y(0) - y(+r.keywords)).attr('rx', 3)
+      .style('fill', (r) => ['1', '2-3', '4-10'].includes(r.position) ? 'var(--brand)' : r.position === '11-20' ? 'var(--gold)' : 'var(--none)');
+    g.append('text').attr('x', (r) => x(r.position) + x.bandwidth() / 2).attr('y', (r) => y(+r.keywords) - 5).attr('text-anchor', 'middle').text((r) => r.keywords);
+    g.append('text').attr('x', (r) => x(r.position) + x.bandwidth() / 2).attr('y', Ht - 6).attr('text-anchor', 'middle').text((r) => r.position);
+  }
+  function drawTraffic() {
+    const el = $('c-traffic'); el.replaceChildren(); if (traffic.length < 2) { el.innerHTML = '<p class="empty">Not enough traffic history yet.</p>'; return; }
+    const W = Math.max(280, el.clientWidth), Ht = 220, m = { t: 16, r: 12, b: 24, l: 40 };
+    const pts = traffic.map((r) => ({ d: d3.utcParse('%Y-%m')(r.month), v: r.traffic }));
+    const x = d3.scaleUtc().domain(d3.extent(pts, (p) => p.d)).range([m.l, W - m.r]);
+    const y = d3.scaleLinear().domain([0, d3.max(pts, (p) => p.v) || 1]).nice().range([Ht - m.b, m.t]);
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${Ht}`).attr('role', 'img').attr('aria-label', 'Estimated organic visits per month');
+    svg.append('g').attr('transform', `translate(0,${Ht - m.b})`).call(d3.axisBottom(x).ticks(Math.min(6, pts.length)).tickFormat(d3.utcFormat('%b')).tickSizeOuter(0)).call((g) => g.select('.domain').style('stroke', 'var(--line-2)')).call((g) => g.selectAll('line').remove());
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(d3.format('~s'))).call((g) => g.select('.domain').remove()).call((g) => g.selectAll('line').attr('x2', W - m.l - m.r).style('stroke', 'var(--line)'));
+    svg.append('path').datum(pts).attr('fill', 'none').style('stroke', 'var(--brand)').attr('stroke-width', 2.5).attr('d', d3.line().x((p) => x(p.d)).y((p) => y(p.v)));
+    const tip = d3.select(el).append('div').attr('class', 'tip').style('display', 'none');
+    svg.selectAll('circle').data(pts).join('circle').attr('cx', (p) => x(p.d)).attr('cy', (p) => y(p.v)).attr('r', 4).style('fill', 'var(--brand)')
+      .on('mousemove', (ev, p) => { const [mx, my] = d3.pointer(ev, el); tip.style('display', null).style('left', Math.min(mx + 10, W - 160) + 'px').style('top', (my + 10) + 'px').text(`${d3.utcFormat('%b %Y')(p.d)}: ${fmt(p.v)} visits`); })
+      .on('mouseleave', () => tip.style('display', 'none'));
+  }
+
+  // ---------- Backlinks ----------
+  fill('t-bench', (D.bench || []).filter((r) => r.rank != null || r.domain === meta.domain).map((r) => tr([[r.domain], [r.rank == null ? '—' : fmt(r.rank), 'n'], [r.ref_domains == null ? '—' : fmt(r.ref_domains), 'n'], [r.backlinks == null ? '—' : fmt(r.backlinks), 'n']], r.domain === meta.domain ? 'me' : '')), 4);
+  fill('t-ref', (D.refdomains || []).map((r) => tr([[r.domain], [r.rank == null ? '—' : fmt(r.rank), 'n'], [r.backlinks == null ? '—' : fmt(r.backlinks), 'n'], [r.first_seen || '—']])), 4);
+
+  // ---------- Audit ----------
+  const cls = (s) => s === 'Fix now' ? 'bad' : s === 'Good' ? 'ok' : 'warn';
+  $('audit-list').replaceChildren(...(D.audit || []).map((a) => { const d = document.createElement('div'); d.className = 'aitem';
+    const l = document.createElement('div'); l.appendChild(pill(a.status, cls(a.status)));
+    const r = document.createElement('div'); const s = document.createElement('strong'); s.textContent = a.area;
+    const f = document.createElement('p'); f.textContent = a.finding; const w = document.createElement('p'); w.textContent = a.why;
+    const x = document.createElement('p'); x.className = 'fix'; x.textContent = 'Fix: ' + a.fix; r.append(s, f, w, x); d.append(l, r); return d; }));
+
+  const draw = () => { drawAI(); drawPos(); drawTraffic(); };
+  draw();
+  let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => { draw(); drawHeat(); }, 150); });
+  window.addEventListener('beforeprint', drawHeat);
+})();
+</script>
+</body>
+</html>
