@@ -118,6 +118,9 @@ tr.me td { font-weight: 700; background: var(--brand-soft); }
 .callout.info { border-left-color: var(--gold); }
 .callout.good { border-left-color: var(--ok); }
 .empty { color: var(--dim); font-size: 13px; font-style: italic; padding: 6px 0; }
+.video-card { padding: 0; overflow: hidden; }
+.video-card video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #1d2a22; }
+.video-card p { padding: 12px 18px 16px; }
 .audit { display: flex; flex-direction: column; gap: 10px; }
 .aitem { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
 .aitem strong { display: block; margin-bottom: 2px; }
@@ -144,7 +147,7 @@ a { color: var(--brand-2); }
   </div>
 </header>
 <nav class="jump" aria-label="Sections"><div class="wrap">
-  <a href="#maps">Google Maps</a><a href="#local">Build-out searches</a><a href="#parts">Parts searches</a><a href="#ai">AI search</a><a href="#organic">Website rankings</a><a href="#backlinks">Backlinks</a><a href="#audit">Website fixes</a>
+  <a href="#video">Video</a><a href="#maps">Google Maps</a><a href="#local">Build-out searches</a><a href="#parts">Parts searches</a><a href="#ai">AI search</a><a href="#organic">Website rankings</a><a href="#backlinks">Backlinks</a><a href="#audit">Website fixes</a>
 </div></nav>
 <div class="hero">
   <div class="wrap">
@@ -169,6 +172,14 @@ a { color: var(--brand-2); }
     <div class="kpi" style="--accent: #7a5cb8"><i class="fa-solid fa-robot"></i><span class="big" id="k-ai">—</span><span class="lbl">AI answers naming Integrity</span></div>
     <div class="kpi" style="--accent: var(--brand-2)"><i class="fa-solid fa-link"></i><span class="big" id="k-ref">—</span><span class="lbl">Websites linking to you</span></div>
   </div>
+
+  <section id="video">
+    <div class="sec-head"><span class="eyebrow"><i class="fa-solid fa-circle-play"></i>Walkthrough</span><h2>Your website and Google profile, walked through</h2><p class="sub">A short tour of what we saw on integritybuildersandsupplyinc.com and the Google Business Profile, and what we'd change first.</p></div>
+    <div class="card video-card">
+      <video controls playsinline preload="metadata" poster="video/poster.jpg"><source src="video/integrity-walkthrough.mp4" type="video/mp4">Your browser can't play this video.</video>
+      <p class="sub">About 3½ minutes · Recorded December 7, 2026</p>
+    </div>
+  </section>
 
   <section id="maps">
     <div class="sec-head"><span class="eyebrow"><i class="fa-solid fa-location-dot"></i>Google Maps rankings</span><h2>Who farmers find on Google Maps</h2><p class="sub" id="maps-sub">—</p></div>
