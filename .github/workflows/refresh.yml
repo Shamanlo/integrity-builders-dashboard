@@ -28,6 +28,8 @@ jobs:
       - name: Pull from DataForSEO
         env:
           DATAFORSEO_AUTH: ${{ secrets.DATAFORSEO_AUTH }}
+          DATAFORSEO_LOGIN: ${{ secrets.DATAFORSEO_LOGIN }}
+          DATAFORSEO_PASSWORD: ${{ secrets.DATAFORSEO_PASSWORD }}
         run: python3 pull.py "${{ github.event.inputs.step || 'all' }}"
       - name: Build snapshot and page
         run: |

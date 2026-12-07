@@ -13,7 +13,7 @@ AI assistant answers (ChatGPT, Gemini, Claude, Perplexity), website rankings and
 - `.github/workflows/refresh.yml` runs all of the above monthly (and on demand) and commits the result.
 
 ## Secrets (never commit these)
-- `DATAFORSEO_AUTH` repo secret: base64 of `login:password` from app.dataforseo.com > API Access.
+- `DATAFORSEO_LOGIN` and `DATAFORSEO_PASSWORD` repo secrets, from app.dataforseo.com > API Access (or `DATAFORSEO_AUTH`, base64 of `login:password`).
 - Optional `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID`: lets the workflow deploy `site/` to Cloudflare Pages itself.
   Without them, connect this repo in Cloudflare Pages (build command: none, output directory: `site`).
 
