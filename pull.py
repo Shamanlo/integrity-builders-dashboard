@@ -91,7 +91,7 @@ def live():
     run("volume", "keywords_data/google_ads/search_volume/live",
         {"keywords": kws, "location_name": "Iowa,United States", "language_code": "en"})
     run("volume_us", "keywords_data/google_ads/search_volume/live",
-        {"keywords": C.PARTS_KW, "location_name": "United States", "language_code": "en"})
+        {"keywords": kws, "location_name": "United States", "language_code": "en"})
 
 
 def model_names(res):
@@ -124,14 +124,15 @@ def pick_model(engine, cfg):
 
 
 def ask(engine, model, web, prompt):
-    body = {"user_prompt": prompt, "model_name": model, "max_output_tokens": 1500}
-    if web:
-        body.update({"web_search": True, "web_search_country_iso_code": "US"})
-    t = first_task(call(f"ai_optimization/{engine}/llm_responses/live", [body]))
-    if t.get("status_code") != 20000 and web:  # some models refuse the web fields: ask again without them
-        print(engine, "retry without web search:", t.get("status_message"))
-        t = first_task(call(f"ai_optimization/{engine}/llm_responses/live", [{k: v for k, v in body.items() if not k.startswith("web_search")}]))
-    return {"status": t.get("status_code"), "message": t.get("status_message"), "result": t.get("result")}
+    base = {"user_prompt": prompt, "model_name": model, "max_output_tokens": 1500}
+    tries = [{**base, "web_search": True, "web_search_country_iso_code": "US"}, {**base, "web_search": True}, base] if web else [base]
+    for i, body in enumerate(tries):  # some models refuse the country field, some refuse web search: step down
+        t = first_task(call(f"ai_optimization/{engine}/llm_responses/live", [body]))
+        if t.get("status_code") == 20000 or i == len(tries) - 1:
+            break
+        print(engine, "retrying with fewer web fields:", t.get("status_message"))
+    return {"status": t.get("status_code"), "message": t.get("status_message"), "result": t.get("result"),
+            "web": body.get("web_search", False)}
 
 
 def ai():

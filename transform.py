@@ -79,19 +79,20 @@ for tid, v in (load("organic_results", {}) or {}).items():
     mypack = next((i for i in pack if is_me(i)), None)
     types = {i.get("type") for i in items}
     kw = tag.get("kw")
-    vv = (vol.get("volume") or {}).get((kw or "").lower(), {})
+    vv = (vol.get("volume_us") or {}).get((kw or "").lower(), {})
+    vi = (vol.get("volume") or {}).get((kw or "").lower(), {})
     serps.append({"keyword": kw, "group": tag.get("group"), "location": tag.get("loc"),
                   "organic_rank": mine.get("rank_group") if mine else None, "ranking_url": mine.get("url") if mine else None,
                   "local_pack_shown": bool(pack), "local_pack_rank": mypack.get("rank_group") if mypack else None,
                   "ai_overview": "ai_overview" in types, "shopping": bool(types & {"shopping", "popular_products", "product_considerations"}),
                   "top_result": host(org[0].get("url")) if org else None,
                   "top3": [host(i.get("url")) for i in org[:3]],
-                  "volume": vv.get("volume"), "cpc": vv.get("cpc")})
+                  "volume": vv.get("volume"), "volume_ia": vi.get("volume"), "cpc": vv.get("cpc") or vi.get("cpc")})
 order = C.LOCAL_KW + C.PARTS_KW
 serps.sort(key=lambda r: order.index(r["keyword"]) if r["keyword"] in order else 99)
 
 # Who wins the most top-3 organic spots across our searches
-top_domains = collections.Counter(d for r in serps for d in r["top3"] if d)
+top_domains = collections.Counter(d for r in serps if r["group"] == "local" for d in r["top3"] if d)
 
 # ---------- Labs: keywords, traffic, competitors ----------
 rk = res0("ranked") or {}
