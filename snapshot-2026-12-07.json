@@ -645,9 +645,9 @@
    "col": 4,
    "lat": 41.042942,
    "lng": -91.3228726,
-   "rank": 2,
+   "rank": 1,
    "status": "ranked",
-   "leader": "Bi-State Contracting"
+   "leader": "Integrity Builders & Supply Inc."
   },
   {
    "keyword": "livestock building contractor",
@@ -695,9 +695,9 @@
    "col": 2,
    "lat": 40.984971,
    "lng": -91.4763274,
-   "rank": 2,
+   "rank": 1,
    "status": "ranked",
-   "leader": "Bi-State Contracting"
+   "leader": "Integrity Builders & Supply Inc."
   },
   {
    "keyword": "livestock building contractor",
@@ -754,146 +754,6 @@
    "row": 3,
    "col": 1,
    "lat": 40.927,
-   "lng": -91.5530549,
-   "rank": 1,
-   "status": "ranked",
-   "leader": "Integrity Builders & Supply Inc."
-  },
-  {
-   "keyword": "livestock building contractor",
-   "row": 3,
-   "col": 2,
-   "lat": 40.927,
-   "lng": -91.4763274,
-   "rank": 1,
-   "status": "ranked",
-   "leader": "Integrity Builders & Supply Inc."
-  },
-  {
-   "keyword": "livestock building contractor",
-   "row": 3,
-   "col": 3,
-   "lat": 40.927,
-   "lng": -91.3996,
-   "rank": 1,
-   "status": "ranked",
-   "leader": "Integrity Builders & Supply Inc."
-  },
-  {
-   "keyword": "livestock building contractor",
-   "row": 3,
-   "col": 4,
-   "lat": 40.927,
-   "lng": -91.3228726,
-   "rank": 1,
-   "status": "ranked",
-   "leader": "Integrity Builders & Supply Inc."
-  },
-  {
-   "keyword": "livestock building contractor",
-   "row": 3,
-   "col": 5,
-   "lat": 40.927,
-   "lng": -91.2461451,
-   "rank": 1,
-   "status": "ranked",
-   "leader": "Integrity Builders & Supply Inc."
-  },
-  {
-   "keyword": "livestock building contractor",
-   "row": 3,
-   "col": 6,
-   "lat": 40.927,
-   "lng": -91.1694177,
-   "rank": 1,
-   "status": "ranked",
-   "leader": "Integrity Builders & Supply Inc."
-  },
-  {
-   "keyword": "livestock building contractor",
-   "row": 4,
-   "col": 0,
-   "lat": 40.869029,
-   "lng": -91.6297823,
-   "rank": 3,
-   "status": "ranked",
-   "leader": "M Wellman Construction Inc"
-  },
-  {
-   "keyword": "livestock building contractor",
-   "row": 4,
-   "col": 1,
-   "lat": 40.869029,
-   "lng": -91.5530549,
-   "rank": 1,
-   "status": "ranked",
-   "leader": "Integrity Builders & Supply Inc."
-  },
-  {
-   "keyword": "livestock building contractor",
-   "row": 4,
-   "col": 2,
-   "lat": 40.869029,
-   "lng": -91.4763274,
-   "rank": 1,
-   "status": "ranked",
-   "leader": "Integrity Builders & Supply Inc."
-  },
-  {
-   "keyword": "livestock building contractor",
-   "row": 4,
-   "col": 3,
-   "lat": 40.869029,
-   "lng": -91.3996,
-   "rank": 3,
-   "status": "ranked",
-   "leader": "M Wellman Construction Inc"
-  },
-  {
-   "keyword": "livestock building contractor",
-   "row": 4,
-   "col": 4,
-   "lat": 40.869029,
-   "lng": -91.3228726,
-   "rank": 1,
-   "status": "ranked",
-   "leader": "Integrity Builders & Supply Inc."
-  },
-  {
-   "keyword": "livestock building contractor",
-   "row": 4,
-   "col": 5,
-   "lat": 40.869029,
-   "lng": -91.2461451,
-   "rank": 1,
-   "status": "ranked",
-   "leader": "Integrity Builders & Supply Inc."
-  },
-  {
-   "keyword": "livestock building contractor",
-   "row": 4,
-   "col": 6,
-   "lat": 40.869029,
-   "lng": -91.1694177,
-   "rank": 2,
-   "status": "ranked",
-   "leader": "Bi-State Contracting"
-  },
-  {
-   "keyword": "livestock building contractor",
-   "row": 5,
-   "col": 0,
-   "lat": 40.811058,
-   "lng": -91.6297823,
-   "rank": 2,
-   "status": "ranked",
-   "leader": "M Wellman Construction Inc"
-  },
-  {
-   "keyword": "livestock building contractor",
-   "row": 5,
-   "col": 1,
-   "lat": 40.811058,
    "lng": -91.5530549,
    "rank": 3,
    "status": "ranked",
@@ -901,6 +761,146 @@
   },
   {
    "keyword": "livestock building contractor",
+   "row": 3,
+   "col": 2,
+   "lat": 40.927,
+   "lng": -91.4763274,
+   "rank": 1,
+   "status": "ranked",
+   "leader": "Integrity Builders & Supply Inc."
+  },
+  {
+   "keyword": "livestock building contractor",
+   "row": 3,
+   "col": 3,
+   "lat": 40.927,
+   "lng": -91.3996,
+   "rank": 1,
+   "status": "ranked",
+   "leader": "Integrity Builders & Supply Inc."
+  },
+  {
+   "keyword": "livestock building contractor",
+   "row": 3,
+   "col": 4,
+   "lat": 40.927,
+   "lng": -91.3228726,
+   "rank": 1,
+   "status": "ranked",
+   "leader": "Integrity Builders & Supply Inc."
+  },
+  {
+   "keyword": "livestock building contractor",
+   "row": 3,
+   "col": 5,
+   "lat": 40.927,
+   "lng": -91.2461451,
+   "rank": 1,
+   "status": "ranked",
+   "leader": "Integrity Builders & Supply Inc."
+  },
+  {
+   "keyword": "livestock building contractor",
+   "row": 3,
+   "col": 6,
+   "lat": 40.927,
+   "lng": -91.1694177,
+   "rank": 1,
+   "status": "ranked",
+   "leader": "Integrity Builders & Supply Inc."
+  },
+  {
+   "keyword": "livestock building contractor",
+   "row": 4,
+   "col": 0,
+   "lat": 40.869029,
+   "lng": -91.6297823,
+   "rank": 1,
+   "status": "ranked",
+   "leader": "Integrity Builders & Supply Inc."
+  },
+  {
+   "keyword": "livestock building contractor",
+   "row": 4,
+   "col": 1,
+   "lat": 40.869029,
+   "lng": -91.5530549,
+   "rank": 1,
+   "status": "ranked",
+   "leader": "Integrity Builders & Supply Inc."
+  },
+  {
+   "keyword": "livestock building contractor",
+   "row": 4,
+   "col": 2,
+   "lat": 40.869029,
+   "lng": -91.4763274,
+   "rank": 3,
+   "status": "ranked",
+   "leader": "M Wellman Construction Inc"
+  },
+  {
+   "keyword": "livestock building contractor",
+   "row": 4,
+   "col": 3,
+   "lat": 40.869029,
+   "lng": -91.3996,
+   "rank": 1,
+   "status": "ranked",
+   "leader": "Integrity Builders & Supply Inc."
+  },
+  {
+   "keyword": "livestock building contractor",
+   "row": 4,
+   "col": 4,
+   "lat": 40.869029,
+   "lng": -91.3228726,
+   "rank": 1,
+   "status": "ranked",
+   "leader": "Integrity Builders & Supply Inc."
+  },
+  {
+   "keyword": "livestock building contractor",
+   "row": 4,
+   "col": 5,
+   "lat": 40.869029,
+   "lng": -91.2461451,
+   "rank": 1,
+   "status": "ranked",
+   "leader": "Integrity Builders & Supply Inc."
+  },
+  {
+   "keyword": "livestock building contractor",
+   "row": 4,
+   "col": 6,
+   "lat": 40.869029,
+   "lng": -91.1694177,
+   "rank": 2,
+   "status": "ranked",
+   "leader": "Bi-State Contracting"
+  },
+  {
+   "keyword": "livestock building contractor",
+   "row": 5,
+   "col": 0,
+   "lat": 40.811058,
+   "lng": -91.6297823,
+   "rank": 2,
+   "status": "ranked",
+   "leader": "M Wellman Construction Inc"
+  },
+  {
+   "keyword": "livestock building contractor",
+   "row": 5,
+   "col": 1,
+   "lat": 40.811058,
+   "lng": -91.5530549,
+   "rank": 2,
+   "status": "ranked",
+   "leader": "M Wellman Construction Inc"
+  },
+  {
+   "keyword": "livestock building contractor",
    "row": 5,
    "col": 2,
    "lat": 40.811058,
@@ -1075,9 +1075,9 @@
    "col": 5,
    "lat": 41.100913,
    "lng": -91.2461451,
-   "rank": 1,
+   "rank": 2,
    "status": "ranked",
-   "leader": "Integrity Builders & Supply Inc."
+   "leader": "Backyard Buildings and More"
   },
   {
    "keyword": "post frame builder",
@@ -1095,9 +1095,9 @@
    "col": 0,
    "lat": 41.042942,
    "lng": -91.6297823,
-   "rank": 1,
+   "rank": 2,
    "status": "ranked",
-   "leader": "Integrity Builders & Supply Inc."
+   "leader": "HALO Design-Build"
   },
   {
    "keyword": "post frame builder",
@@ -1545,8 +1545,8 @@
    "col": 3,
    "lat": 41.100913,
    "lng": -91.3996,
-   "rank": 2,
-   "status": "ranked",
+   "rank": null,
+   "status": "not_top20",
    "leader": "Greiner Buildings, Inc."
   },
   {
@@ -1575,9 +1575,9 @@
    "col": 6,
    "lat": 41.100913,
    "lng": -91.1694177,
-   "rank": 1,
+   "rank": 2,
    "status": "ranked",
-   "leader": "Integrity Builders & Supply Inc."
+   "leader": "Backyard Buildings and More"
   },
   {
    "keyword": "pole barn builder",
@@ -2045,7 +2045,7 @@
    "col": 4,
    "lat": 41.100913,
    "lng": -91.3228726,
-   "rank": 5,
+   "rank": 6,
    "status": "ranked",
    "leader": "Morning Sun Farm Implement Inc"
   },
@@ -2055,7 +2055,7 @@
    "col": 5,
    "lat": 41.100913,
    "lng": -91.2461451,
-   "rank": 5,
+   "rank": 6,
    "status": "ranked",
    "leader": "Morning Sun Farm Implement Inc"
   },
@@ -2295,7 +2295,7 @@
    "col": 1,
    "lat": 40.869029,
    "lng": -91.5530549,
-   "rank": 7,
+   "rank": 8,
    "status": "ranked",
    "leader": "Pride of the Farm"
   },
@@ -2325,7 +2325,7 @@
    "col": 4,
    "lat": 40.869029,
    "lng": -91.3228726,
-   "rank": 2,
+   "rank": 3,
    "status": "ranked",
    "leader": "Morning Sun Farm Implement Inc"
   },
@@ -2365,7 +2365,7 @@
    "col": 1,
    "lat": 40.811058,
    "lng": -91.5530549,
-   "rank": 8,
+   "rank": 9,
    "status": "ranked",
    "leader": "Pride of the Farm"
   },
@@ -2375,9 +2375,9 @@
    "col": 2,
    "lat": 40.811058,
    "lng": -91.4763274,
-   "rank": 7,
+   "rank": 6,
    "status": "ranked",
-   "leader": "Pride of the Farm"
+   "leader": "J.J. Nichting Company"
   },
   {
    "keyword": "hog barn parts",
@@ -2397,7 +2397,7 @@
    "lng": -91.3228726,
    "rank": 4,
    "status": "ranked",
-   "leader": "Pride of the Farm"
+   "leader": "J.J. Nichting Company"
   },
   {
    "keyword": "hog barn parts",
@@ -2514,7 +2514,7 @@
   {
    "keyword": "pole barn builder",
    "business": "Menards",
-   "top3_points": 25
+   "top3_points": 27
   },
   {
    "keyword": "livestock building contractor",
@@ -2544,7 +2544,7 @@
   {
    "keyword": "post frame builder",
    "business": "Hobby Lobby",
-   "top3_points": 13
+   "top3_points": 14
   },
   {
    "keyword": "pole barn builder",
@@ -2559,22 +2559,22 @@
   {
    "keyword": "hog barn parts",
    "business": "Brower Equipment",
-   "top3_points": 12
+   "top3_points": 11
   },
   {
    "keyword": "hog barn parts",
    "business": "Mt. Pleasant Mowers",
-   "top3_points": 9
+   "top3_points": 10
+  },
+  {
+   "keyword": "livestock building contractor",
+   "business": "Borders Livestock",
+   "top3_points": 8
   },
   {
    "keyword": "hog barn parts",
    "business": "MT Farms of Iowa LLC",
    "top3_points": 8
-  },
-  {
-   "keyword": "livestock building contractor",
-   "business": "Borders Livestock",
-   "top3_points": 7
   },
   {
    "keyword": "pole barn builder",
@@ -2584,11 +2584,6 @@
   {
    "keyword": "hog barn parts",
    "business": "Painter Farm Equipment Inc",
-   "top3_points": 5
-  },
-  {
-   "keyword": "hog barn parts",
-   "business": "Huffman's Farm & Home",
    "top3_points": 5
   },
   {
@@ -2617,6 +2612,11 @@
    "top3_points": 4
   },
   {
+   "keyword": "hog barn parts",
+   "business": "Huffman's Farm & Home",
+   "top3_points": 4
+  },
+  {
    "keyword": "post frame builder",
    "business": "Dan McIntyre Construction",
    "top3_points": 3
@@ -2638,8 +2638,8 @@
   },
   {
    "keyword": "livestock building contractor",
-   "business": "Span-Tech Buildings",
-   "top3_points": 2
+   "business": "W-3 Construction, Inc.",
+   "top3_points": 1
   },
   {
    "keyword": "livestock building contractor",
@@ -2652,13 +2652,13 @@
    "top3_points": 1
   },
   {
-   "keyword": "post frame builder",
-   "business": "W-3 Construction, Inc.",
+   "keyword": "livestock building contractor",
+   "business": "Span-Tech Buildings",
    "top3_points": 1
   },
   {
    "keyword": "post frame builder",
-   "business": "Walmart Supercenter",
+   "business": "W-3 Construction, Inc.",
    "top3_points": 1
   },
   {
@@ -2667,8 +2667,8 @@
    "top3_points": 1
   },
   {
-   "keyword": "livestock building contractor",
-   "business": "W-3 Construction, Inc.",
+   "keyword": "hog barn parts",
+   "business": "Armstrong Small Engine",
    "top3_points": 1
   }
  ],
@@ -2680,16 +2680,17 @@
    "organic_rank": null,
    "ranking_url": null,
    "local_pack_shown": true,
-   "local_pack_rank": 2,
+   "local_pack_rank": 1,
    "ai_overview": true,
    "shopping": false,
-   "top_result": "dnb.com",
+   "top_result": "bbb.org",
    "top3": [
-    "dnb.com",
     "bbb.org",
+    "dnb.com",
     "facebook.com"
    ],
    "volume": null,
+   "volume_ia": null,
    "cpc": null
   },
   {
@@ -2702,13 +2703,14 @@
    "local_pack_rank": 1,
    "ai_overview": true,
    "shopping": false,
-   "top_result": "facebook.com",
+   "top_result": "daytonbarns.com",
    "top3": [
-    "facebook.com",
-    "precisionstructures-inc.com",
-    "m.farms.com"
+    "daytonbarns.com",
+    "pinterest.com",
+    "daytonbarns.com"
    ],
    "volume": null,
+   "volume_ia": null,
    "cpc": null
   },
   {
@@ -2721,14 +2723,15 @@
    "local_pack_rank": null,
    "ai_overview": true,
    "shopping": false,
-   "top_result": "youtube.com",
+   "top_result": "howtobuildingcenter.com",
    "top3": [
-    "youtube.com",
-    "youtube.com",
-    "youtube.com"
+    "howtobuildingcenter.com",
+    "facebook.com",
+    "facebook.com"
    ],
    "volume": 10,
-   "cpc": 3.18
+   "volume_ia": 10,
+   "cpc": 2.58
   },
   {
    "keyword": "swine barn construction iowa",
@@ -2738,7 +2741,7 @@
    "ranking_url": null,
    "local_pack_shown": true,
    "local_pack_rank": null,
-   "ai_overview": true,
+   "ai_overview": false,
    "shopping": false,
    "top_result": "facebook.com",
    "top3": [
@@ -2747,6 +2750,7 @@
     "youtube.com"
    ],
    "volume": null,
+   "volume_ia": null,
    "cpc": null
   },
   {
@@ -2759,32 +2763,34 @@
    "local_pack_rank": null,
    "ai_overview": true,
    "shopping": false,
-   "top_result": "forestryforum.com",
+   "top_result": "talk.newagtalk.com",
    "top3": [
-    "forestryforum.com",
-    "finehomebuilding.com",
+    "talk.newagtalk.com",
+    "aasv.org",
     "facebook.com"
    ],
    "volume": null,
+   "volume_ia": null,
    "cpc": null
   },
   {
    "keyword": "sow barn construction",
    "group": "local",
    "location": "Burlington,Iowa,United States",
-   "organic_rank": null,
-   "ranking_url": null,
+   "organic_rank": 11,
+   "ranking_url": "https://integritybuildersandsupplyinc.com/livestock-buildings/",
    "local_pack_shown": false,
    "local_pack_rank": null,
    "ai_overview": true,
    "shopping": false,
-   "top_result": "youtube.com",
+   "top_result": "facebook.com",
    "top3": [
+    "facebook.com",
     "youtube.com",
-    "istockphoto.com",
-    "twia.msbcommercial.com"
+    "automatedproduction.com"
    ],
    "volume": null,
+   "volume_ia": null,
    "cpc": null
   },
   {
@@ -2793,17 +2799,18 @@
    "location": "Burlington,Iowa,United States",
    "organic_rank": null,
    "ranking_url": null,
-   "local_pack_shown": false,
-   "local_pack_rank": null,
+   "local_pack_shown": true,
+   "local_pack_rank": 2,
    "ai_overview": true,
    "shopping": false,
-   "top_result": "facebook.com",
+   "top_result": "feedstuffs.com",
    "top3": [
+    "feedstuffs.com",
     "facebook.com",
-    "facebook.com",
-    "kboeradio.com"
+    "youtube.com"
    ],
    "volume": null,
+   "volume_ia": null,
    "cpc": null
   },
   {
@@ -2819,10 +2826,11 @@
    "top_result": "mapquest.com",
    "top3": [
     "mapquest.com",
-    "youtube.com",
-    "daytonbarns.com"
+    "daytonbarns.com",
+    "youtube.com"
    ],
    "volume": null,
+   "volume_ia": null,
    "cpc": null
   },
   {
@@ -2835,14 +2843,15 @@
    "local_pack_rank": null,
    "ai_overview": true,
    "shopping": false,
-   "top_result": "barndominiumzone.com",
+   "top_result": "easterniowabuilding.com",
    "top3": [
-    "barndominiumzone.com",
-    "polebarnkits.org",
+    "easterniowabuilding.com",
+    "facebook.com",
     "facebook.com"
    ],
-   "volume": 40,
-   "cpc": 6.61
+   "volume": 70,
+   "volume_ia": 40,
+   "cpc": 4.8
   },
   {
    "keyword": "pole barn builders near me",
@@ -2854,14 +2863,15 @@
    "local_pack_rank": null,
    "ai_overview": true,
    "shopping": false,
-   "top_result": "angi.com",
+   "top_result": "bobspolebarnbuilding.com",
    "top3": [
-    "angi.com",
-    "angi.com",
-    "angi.com"
+    "bobspolebarnbuilding.com",
+    "postframe.network",
+    "barndago.com"
    ],
-   "volume": 320,
-   "cpc": 11.19
+   "volume": 14800,
+   "volume_ia": 320,
+   "cpc": 5.42
   },
   {
    "keyword": "machine shed builders iowa",
@@ -2871,15 +2881,16 @@
    "ranking_url": null,
    "local_pack_shown": true,
    "local_pack_rank": null,
-   "ai_overview": true,
+   "ai_overview": false,
    "shopping": false,
    "top_result": "facebook.com",
    "top3": [
     "facebook.com",
-    "easterniowabuilding.com",
-    "metalgaragesdirect.com"
+    "facebook.com",
+    "facebook.com"
    ],
    "volume": null,
+   "volume_ia": null,
    "cpc": null
   },
   {
@@ -2899,6 +2910,7 @@
     "daytonbarns.com"
    ],
    "volume": null,
+   "volume_ia": null,
    "cpc": null
   },
   {
@@ -2911,13 +2923,14 @@
    "local_pack_rank": null,
    "ai_overview": true,
    "shopping": false,
-   "top_result": "mackstreehouses.com",
+   "top_result": "yelp.com",
    "top3": [
-    "mackstreehouses.com",
-    "barnrestorationservices.com",
-    "daytonbarns.com"
+    "yelp.com",
+    "bbb.org",
+    "dcbuilding.com"
    ],
    "volume": null,
+   "volume_ia": null,
    "cpc": null
   },
   {
@@ -2930,13 +2943,14 @@
    "local_pack_rank": null,
    "ai_overview": true,
    "shopping": false,
-   "top_result": "daytonbarns.com",
+   "top_result": "en.wikipedia.org",
    "top3": [
-    "daytonbarns.com",
-    "daytonbarns.com",
-    "mapquest.com"
+    "en.wikipedia.org",
+    "facebook.com",
+    "youtube.com"
    ],
    "volume": null,
+   "volume_ia": null,
    "cpc": null
   },
   {
@@ -2953,9 +2967,10 @@
    "top3": [
     "shop.feldmans-fh.com",
     "shop.farmsupplycompany.com",
-    "vitcom.hibid.com"
+    "homebaseusa.com"
    ],
    "volume": 10,
+   "volume_ia": 10,
    "cpc": null
   },
   {
@@ -2966,15 +2981,16 @@
    "ranking_url": null,
    "local_pack_shown": false,
    "local_pack_rank": null,
-   "ai_overview": false,
+   "ai_overview": true,
    "shopping": true,
-   "top_result": "farmtek.com",
+   "top_result": "cityautohardware.com",
    "top3": [
-    "farmtek.com",
-    "allseasonsfeeders.com",
-    "lucoinc.com"
+    "cityautohardware.com",
+    "cooktractorparts.com",
+    "shop.capeelectric.com"
    ],
    "volume": 10,
+   "volume_ia": 10,
    "cpc": null
   },
   {
@@ -2987,13 +3003,14 @@
    "local_pack_rank": null,
    "ai_overview": true,
    "shopping": true,
-   "top_result": "hogbarnparts.com",
+   "top_result": "neagri.com",
    "top3": [
-    "hogbarnparts.com",
-    "agrisales-inc.com",
-    "agrisales-inc.com"
+    "neagri.com",
+    "farmerboyag.com",
+    "choretime.com"
    ],
    "volume": null,
+   "volume_ia": null,
    "cpc": null
   },
   {
@@ -3005,14 +3022,15 @@
    "local_pack_shown": false,
    "local_pack_rank": null,
    "ai_overview": true,
-   "shopping": false,
-   "top_result": "hogslat.com",
+   "shopping": true,
+   "top_result": "haroldsequipment.com",
    "top3": [
-    "hogslat.com",
-    "agrisales-inc.com",
-    "climatecontrolairtreatment.com"
+    "haroldsequipment.com",
+    "midwestapplianceparts.com",
+    "usaparts.climatecontrolairtreatment.com"
    ],
    "volume": null,
+   "volume_ia": null,
    "cpc": null
   },
   {
@@ -3025,13 +3043,14 @@
    "local_pack_rank": null,
    "ai_overview": true,
    "shopping": true,
-   "top_result": "sdimfg.com",
+   "top_result": "weslynn.net",
    "top3": [
-    "sdimfg.com",
-    "youtube.com",
-    "avidityscience.com"
+    "weslynn.net",
+    "avidityscience.com",
+    "qcsupply.com"
    ],
    "volume": null,
+   "volume_ia": null,
    "cpc": null
   },
   {
@@ -3051,6 +3070,7 @@
     "accio.com"
    ],
    "volume": null,
+   "volume_ia": null,
    "cpc": null
   },
   {
@@ -3063,14 +3083,15 @@
    "local_pack_rank": null,
    "ai_overview": true,
    "shopping": true,
-   "top_result": "enviro.nebulagroup.ca",
+   "top_result": "farmsolarguide.com",
    "top3": [
-    "enviro.nebulagroup.ca",
-    "youtube.com",
-    "farms.com"
+    "farmsolarguide.com",
+    "agromatic.net",
+    "youtube.com"
    ],
-   "volume": 10,
-   "cpc": null
+   "volume": 20,
+   "volume_ia": 10,
+   "cpc": 2.23
   },
   {
    "keyword": "feed bin boots",
@@ -3080,16 +3101,17 @@
    "ranking_url": null,
    "local_pack_shown": false,
    "local_pack_rank": null,
-   "ai_overview": false,
+   "ai_overview": true,
    "shopping": true,
-   "top_result": "grainbinsupply.com",
+   "top_result": "facebook.com",
    "top3": [
-    "grainbinsupply.com",
-    "odbo.io",
-    "jarvisfoodequipment.com"
+    "facebook.com",
+    "talk.newagtalk.com",
+    "grainhandlingdirect.com"
    ],
-   "volume": 10,
-   "cpc": 0.09
+   "volume": 70,
+   "volume_ia": 10,
+   "cpc": 0.55
   },
   {
    "keyword": "swine feeders for sale",
@@ -3099,16 +3121,17 @@
    "ranking_url": null,
    "local_pack_shown": true,
    "local_pack_rank": null,
-   "ai_overview": false,
+   "ai_overview": true,
    "shopping": true,
-   "top_result": "ddfarmsupply.com",
+   "top_result": "pittsburghagway.com",
    "top3": [
-    "ddfarmsupply.com",
-    "bergmansteerfeeders.com",
-    "synergycoopmachinery.com"
+    "pittsburghagway.com",
+    "facebook.com",
+    "westernranchsupply.com"
    ],
-   "volume": 50,
-   "cpc": 1.44
+   "volume": 1300,
+   "volume_ia": 50,
+   "cpc": 1.15
   },
   {
    "keyword": "hog barn controllers",
@@ -3123,10 +3146,11 @@
    "top_result": "farmerboyag.com",
    "top3": [
     "farmerboyag.com",
-    "nydairyadmin.cce.cornell.edu",
-    "agro-matic.com"
+    "agro-matic.com",
+    "nydairyadmin.cce.cornell.edu"
    ],
    "volume": 10,
+   "volume_ia": 10,
    "cpc": null
   },
   {
@@ -3139,14 +3163,15 @@
    "local_pack_rank": null,
    "ai_overview": true,
    "shopping": true,
-   "top_result": "jhfarming.com",
+   "top_result": "ebay.com",
    "top3": [
+    "ebay.com",
     "jhfarming.com",
-    "stoutagri-livestock.com",
-    "ebay.com"
+    "bigdogpetsupply.com"
    ],
-   "volume": 10,
-   "cpc": null
+   "volume": 320,
+   "volume_ia": 10,
+   "cpc": 0.62
   },
   {
    "keyword": "hog gates for sale",
@@ -3158,43 +3183,32 @@
    "local_pack_rank": null,
    "ai_overview": true,
    "shopping": true,
-   "top_result": "agpartsdirect.com",
+   "top_result": "doitbest.com",
    "top3": [
-    "agpartsdirect.com",
-    "hogslat.com",
-    "barnworld.com"
+    "doitbest.com",
+    "accio.com",
+    "ebay.com"
    ],
-   "volume": 10,
-   "cpc": 0.09
+   "volume": 70,
+   "volume_ia": 10,
+   "cpc": 0.8
   }
  ],
  "top_domains": [
   {
-   "domain": "youtube.com",
-   "top3": 9
-  },
-  {
    "domain": "facebook.com",
-   "top3": 8
+   "top3": 13
   },
   {
    "domain": "daytonbarns.com",
-   "top3": 6
+   "top3": 5
   },
   {
-   "domain": "angi.com",
-   "top3": 3
+   "domain": "youtube.com",
+   "top3": 5
   },
   {
-   "domain": "agrisales-inc.com",
-   "top3": 3
-  },
-  {
-   "domain": "mapquest.com",
-   "top3": 2
-  },
-  {
-   "domain": "hogslat.com",
+   "domain": "bbb.org",
    "top3": 2
   },
   {
@@ -3202,11 +3216,23 @@
    "top3": 1
   },
   {
-   "domain": "bbb.org",
+   "domain": "pinterest.com",
    "top3": 1
   },
   {
-   "domain": "precisionstructures-inc.com",
+   "domain": "howtobuildingcenter.com",
+   "top3": 1
+  },
+  {
+   "domain": "local.nwestiowa.com",
+   "top3": 1
+  },
+  {
+   "domain": "talk.newagtalk.com",
+   "top3": 1
+  },
+  {
+   "domain": "aasv.org",
    "top3": 1
   }
  ],
@@ -3794,11 +3820,11 @@
  ],
  "ai_summary": {
   "answers": 56,
-  "named": 30,
-  "visibility": 0.5357142857142857,
+  "named": 36,
+  "visibility": 0.6428571428571429,
   "prompts": 14,
-  "prompts_covered": 13,
-  "cited": 24
+  "prompts_covered": 12,
+  "cited": 23
  },
  "ai_engines": [
   {
@@ -3806,7 +3832,7 @@
    "key": "chat_gpt",
    "model": "gpt-4.1-mini-2025-04-14",
    "answers": 14,
-   "named": 12,
+   "named": 11,
    "cited": 7
   },
   {
@@ -3814,7 +3840,7 @@
    "key": "gemini",
    "model": "gemini-3.8-flash",
    "answers": 14,
-   "named": 0,
+   "named": 8,
    "cited": 0
   },
   {
@@ -3822,8 +3848,8 @@
    "key": "claude",
    "model": "claude-haiku-5-5",
    "answers": 14,
-   "named": 6,
-   "cited": 6
+   "named": 5,
+   "cited": 5
   },
   {
    "engine": "Perplexity",
@@ -3839,70 +3865,70 @@
    "prompt": "Who builds hog confinement buildings in Iowa?",
    "category": "Hog buildings",
    "chat_gpt": "cited",
-   "gemini": "no",
+   "gemini": "named",
    "claude": "cited",
    "perplexity": "cited",
-   "named": 3,
+   "named": 4,
    "answers": 4
   },
   {
    "prompt": "What are the best hog barn construction companies in Iowa and Illinois?",
    "category": "Hog buildings",
    "chat_gpt": "cited",
-   "gemini": "no",
+   "gemini": "named",
    "claude": "cited",
    "perplexity": "cited",
-   "named": 3,
+   "named": 4,
    "answers": 4
   },
   {
    "prompt": "I'm a pork producer in southeast Iowa. Who should I call to build a new wean-to-finish barn?",
    "category": "Hog buildings",
    "chat_gpt": "cited",
-   "gemini": "no",
+   "gemini": "named",
    "claude": "no",
    "perplexity": "cited",
-   "named": 2,
+   "named": 3,
    "answers": 4
   },
   {
    "prompt": "Who builds sow farms and farrowing barns in the Midwest?",
    "category": "Hog buildings",
    "chat_gpt": "cited",
-   "gemini": "no",
+   "gemini": "named",
    "claude": "cited",
    "perplexity": "cited",
-   "named": 3,
+   "named": 4,
    "answers": 4
   },
   {
    "prompt": "How much does it cost to build a 2,400-head wean-to-finish hog barn in Iowa, and who builds them?",
    "category": "Hog buildings",
    "chat_gpt": "named",
-   "gemini": "no",
+   "gemini": "named",
    "claude": "no",
    "perplexity": "cited",
-   "named": 2,
+   "named": 3,
    "answers": 4
   },
   {
    "prompt": "Which companies remodel older hog barns in Iowa (curtains, ceilings, feed systems)?",
    "category": "Service and remodels",
    "chat_gpt": "cited",
-   "gemini": "no",
+   "gemini": "named",
    "claude": "cited",
    "perplexity": "cited",
-   "named": 3,
+   "named": 4,
    "answers": 4
   },
   {
    "prompt": "Who offers 24/7 hog barn repair and ventilation service in southeast Iowa?",
    "category": "Service and remodels",
    "chat_gpt": "cited",
-   "gemini": "no",
+   "gemini": "named",
    "claude": "cited",
    "perplexity": "cited",
-   "named": 3,
+   "named": 4,
    "answers": 4
   },
   {
@@ -3910,19 +3936,19 @@
    "category": "Cattle and dairy",
    "chat_gpt": "cited",
    "gemini": "no",
-   "claude": "cited",
+   "claude": "no",
    "perplexity": "cited",
-   "named": 3,
+   "named": 2,
    "answers": 4
   },
   {
    "prompt": "Best post-frame building contractors near Burlington or Mount Pleasant, Iowa",
    "category": "Post-frame and SIP",
-   "chat_gpt": "named",
+   "chat_gpt": "no",
    "gemini": "no",
    "claude": "no",
    "perplexity": "no",
-   "named": 1,
+   "named": 0,
    "answers": 4
   },
   {
@@ -3939,10 +3965,10 @@
    "prompt": "Where can I buy hog barn parts like feeders, fans and curtain winches in Iowa?",
    "category": "Parts",
    "chat_gpt": "named",
-   "gemini": "no",
+   "gemini": "named",
    "claude": "no",
    "perplexity": "cited",
-   "named": 2,
+   "named": 3,
    "answers": 4
   },
   {
@@ -3989,11 +4015,7 @@
  "ai_rivals": [
   {
    "name": "Hog Slat",
-   "answers": 19
-  },
-  {
-   "name": "Agri-Systems / AP",
-   "answers": 7
+   "answers": 21
   },
   {
    "name": "Morton Buildings",
@@ -4004,74 +4026,78 @@
    "answers": 6
   },
   {
-   "name": "Farmer Boy Ag",
-   "answers": 6
+   "name": "DeRocher Construction",
+   "answers": 4
   },
   {
    "name": "Lester Buildings",
    "answers": 4
   },
   {
-   "name": "Cleary Building",
+   "name": "FBi Buildings",
    "answers": 4
   },
   {
-   "name": "DeRocher Construction",
-   "answers": 1
+   "name": "Farmer Boy Ag",
+   "answers": 4
   },
   {
-   "name": "FBi Buildings",
-   "answers": 1
+   "name": "Agri-Systems / AP",
+   "answers": 3
+  },
+  {
+   "name": "Cleary Building",
+   "answers": 3
   }
  ],
  "ai_cited": [
   {
    "domain": "integritybuildersandsupplyinc.com",
-   "answers": 24
+   "answers": 23
   },
   {
-   "domain": "hogslat.com",
+   "domain": "vertexaisearch.cloud.google.com",
    "answers": 14
   },
   {
-   "domain": "yellowpages.com",
+   "domain": "hogslat.com",
    "answers": 13
   },
   {
    "domain": "google.com",
-   "answers": 11
+   "answers": 12
   },
   {
    "domain": "nexgenagsupply.com",
-   "answers": 10
+   "answers": 11
   },
   {
-   "domain": "vanvoorstequipment.com",
+   "domain": "yellowpages.com",
    "answers": 9
   },
   {
-   "domain": "brehmer.com",
-   "answers": 7
+   "domain": "linkedin.com",
+   "answers": 8
   },
   {
-   "domain": "hoppeconstructioninc.com",
-   "answers": 7
-  },
-  {
-   "domain": "en.wikipedia.org",
-   "answers": 7
+   "domain": "vanvoorstequipment.com",
+   "answers": 8
   },
   {
    "domain": "qualityaginc.com",
    "answers": 7
   },
   {
-   "domain": "midwestlivestock.com",
+   "domain": "nationalhogfarmer.com",
    "answers": 7
   },
   {
-   "domain": "mapquest.com",
-   "answers": 7
+   "domain": "jordenag.com",
+   "answers": 6
+  },
+  {
+   "domain": "hoppeconstructioninc.com",
+   "answers": 6
   }
  ],
  "audit": [
