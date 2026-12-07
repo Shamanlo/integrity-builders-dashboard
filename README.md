@@ -15,7 +15,7 @@ AI assistant answers (ChatGPT, Gemini, Claude, Perplexity), website rankings and
 ## Secrets (never commit these)
 - `DATAFORSEO_LOGIN` and `DATAFORSEO_PASSWORD` repo secrets, from app.dataforseo.com > API Access (or `DATAFORSEO_AUTH`, base64 of `login:password`).
 - Optional `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID`: lets the workflow deploy `site/` to Cloudflare Pages itself.
-  Without them, connect this repo in Cloudflare Pages (build command: none, output directory: `site`).
+  Cloudflare: this repo is connected to a Worker (integrity-builders-dashboard); `wrangler.jsonc` serves `site/` as static files and redeploys on every push.
 
 ## Refresh by hand
 Actions > Refresh dashboard data > Run workflow. Or locally:

@@ -1,0 +1,6 @@
+// Cloudflare Worker that serves the built dashboard in site/ as static files.
+{
+  "name": "integrity-builders-dashboard",
+  "compatibility_date": "2026-11-01",
+  "assets": { "directory": "./site" }
+}
