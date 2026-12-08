@@ -1,6 +1,8 @@
-// Cloudflare Worker that serves the built dashboard in site/ as static files.
+// Cloudflare Worker that serves the built dashboard in site/ as static files, on its workers.dev address.
 {
   "name": "integrity-builders-dashboard",
   "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "preview_urls": true,
   "assets": { "directory": "./site" }
 }
